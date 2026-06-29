@@ -1,0 +1,5165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Manual completo de Arquitectura de Software | Yavirac</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f7fc;
+            color: #1a2c3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin:  auto;
+            padding: 20px;
+        }
+
+       .hero{
+    background: linear-gradient(135deg,#0f172a,#1e3a5f);
+    color:white;
+    padding:60px;
+    border-radius:20px;
+    text-align:center;
+    margin-bottom:40px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+
+        .hero h1 {
+            font-size: 3rem;
+            
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f4b942;
+            color: #1e2f3a;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .toc {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e2edf2;
+        }
+
+        .toc h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #2c7a7b;
+            padding-left: 1rem;
+        }
+
+        .toc-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .toc a {
+            background: #eef2f5;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            text-decoration: none;
+            color: #1e4a5f;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .toc a:hover {
+            background: #cbdde6;
+            transform: translateY(-1px);
+        }
+
+       .week{
+    margin-top:40px;
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+        .week-header{
+    background:linear-gradient(135deg,#167f8d,#0f5b66);
+    color:white;
+    padding:1.5rem 2rem;
+}
+
+.week-header h2{
+    margin:0;
+    color:white;
+}
+
+        .week-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0f3b4a;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .week-header span {
+            background: #2c7a7b;
+            color: white;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        .week-content {
+            padding: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.8rem;
+            color: #1f5e6e;
+            border-left: 4px solid #f4b942;
+            padding-left: 1rem;
+        }
+
+        h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 1.2rem 0 0.5rem;
+            color: #2c5a6b;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+       .info-card{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    border-left:6px solid #0891b2;
+    box-shadow:0 3px 10px rgba(0,0,0,.06);
+    transition:.3s;
+}
+
+.info-card:hover{
+    transform:translateY(-4px);
+}
+
+.info-card strong{
+    color:#0f5b66;
+}
+
+        .info-card strong {
+            color: #1f6e7a;
+            font-size: 1.1rem;
+        }
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin:20px 0;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,.06);
+}
+
+thead{
+    background:#0f766e;
+    color:white;
+}
+
+th{
+    padding:15px;
+}
+
+td{
+    padding:12px;
+}
+
+tbody tr:nth-child(even){
+    background:#f8fafc;
+}
+
+        th, td {
+            border: 1px solid #cbdde6;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #e2f0f3;
+            font-weight: 600;
+        }
+
+        code {
+            background: #eef2f5;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+       pre{
+    background:#0f172a;
+    color:#e2e8f0;
+    padding:20px;
+    border-radius:15px;
+    border-left:5px solid #06b6d4;
+    overflow-x:auto;
+}
+
+      .exercise{
+    background:#fff9e8;
+    border-left:6px solid #f4b942;
+    padding:20px;
+    border-radius:15px;
+    margin:20px 0;
+    box-shadow:0 2px 8px rgba(0,0,0,.04);
+}
+        .exercise strong {
+            color: #bc6f00;
+        }
+
+        .badge-sol {
+            background: #2c7a7b;
+            color: white;
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+
+        hr {
+            margin: 1.5rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde6, transparent);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            color: #5a7c8a;
+            border-top: 1px solid #cbdde6;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem;
+            }
+            .week-content {
+                padding: 1.2rem;
+            }
+        }
+
+        .center-img{
+    display:block;
+    margin:25px auto;
+    max-width:90%;
+    height:auto;
+    border-radius:12px;
+}
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <div class="badge">IST YAVIRAC · DESARROLLO DE SOFTWARE</div>
+        <h1>📐 Manual de Arquitectura de Software</h1>
+        <p>Atributos de calidad, trade-offs, ADRs, estilos arquitectónicos, sistemas distribuidos, observabilidad, eventos, CQRS y arquitecturas evolutivas. Compendio completo de contenidos, laboratorios y ejercicios desarrollados.</p>
+        <p>Docente: MSc. Raúl Páez | Semanas 1 a 5 (Integral)</p>
+    </div>
+
+    <div class="toc">
+        <h2>📚 Navegación rápida</h2>
+        <div class="toc-grid">
+            <a href="#semana1">📌 Semana 1: Arquitectura de software</a>
+            <a href="#semana2">📄 Semana 2: Documentación y Diseño Arquitectónico</a>
+            <a href="#semana3">🏛️ Semana 3: Estilos Arquitectónicos I (Capas, Microkernel, Pizarra)</a>
+            <a href="#semana4">🌐 Semana 4: Estilos II: Distribuidos</a>
+            <a href="#semana5">🖥️ Semana 5: ESTILOS III: Reactivos y Evolutivos: Eventos, CQRS y Adaptabilidad</a>
+        </div>
+    </div>
+
+    <!-- ================= SEMANA 1: ATRIBUTOS + REFACTORING ================= -->
+    <div id="semana1" class="week">
+        <div class="week-header"><h2>📌 Semana 1 <span>Arquitectura de software</span></h2></div>
+        <div class="week-content">
+            <h3>🏗️ ¿Qué es la arquitectura?</h3>
+            <p>Imagina que vas a construir un edificio. La "programación" es poner los ladrillos y el cemento. Pero la "Arquitectura" es decidir si ese edificio será un hospital, una discoteca o una casa.</p>
+            <p>·Si es un <strong>hospital</strong>, necesitas que la electricidad nunca falle (Disponibilidad).</p>
+            <p>·Si es una <strong>discoteca</strong>, necesitas que el suelo aguante a mil personas saltando (Escalabilidad).</p>
+            <p>·Si es una <strong>casa</strong>, necesitas que los cimientos sean fuertes para que no se caiga con el primer viento (Fiabilidad).</p>
+
+            <p style="margin-top: 20px;">En Software: La arquitectura es el conjunto de decisiones que son difíciles de cambiar después. No se trata de qué colores usar, sino de cómo se comportará el sistema bajo presión.</p>
+            
+<hr>
+
+<h3>🛠️ Herramientas de Modelado (Refrescando conocimientos)</h3>
+
+<p>
+Las herramientas CASE (Computer Aided Software Engineering) permiten crear diagramas UML,
+ERD y otros modelos de forma asistida. Algunas generan código a partir del diagrama
+(ingeniería directa) o diagramas desde código existente (ingeniería inversa).
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Herramienta</th>
+            <th>Tipo</th>
+            <th>Diagramas soportados</th>
+            <th>Costo</th>
+            <th>Plataforma</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>draw.io / diagrams.net</td>
+            <td>En línea gratuita</td>
+            <td>UML, ERD, BPMN, Flujos</td>
+            <td>Gratuito</td>
+            <td>Web / Desktop</td>
+        </tr>
+        <tr>
+            <td>StarUML</td>
+            <td>CASE profesional</td>
+            <td>Todos los diagramas UML</td>
+            <td>Pago (trial gratis)</td>
+            <td>Windows / Mac / Linux</td>
+        </tr>
+        <tr>
+            <td>Lucidchart</td>
+            <td>Colaborativa en línea</td>
+            <td>UML completo + ERD</td>
+            <td>Freemium</td>
+            <td>Web</td>
+        </tr>
+        <tr>
+            <td>Visual Paradigm</td>
+            <td>CASE avanzado</td>
+            <td>UML completo + BPMN</td>
+            <td>Community Edition</td>
+            <td>Windows / Mac / Linux</td>
+        </tr>
+        <tr>
+            <td>PlantUML</td>
+            <td>Basado en código</td>
+            <td>Todos los diagramas UML</td>
+            <td>Open Source</td>
+            <td>Multiplataforma</td>
+        </tr>
+        <tr>
+            <td>Astah Community</td>
+            <td>CASE educativo</td>
+            <td>Principales diagramas UML</td>
+            <td>Gratuito</td>
+            <td>Windows / Mac / Linux</td>
+        </tr>
+        <tr>
+            <td>Mermaid</td>
+            <td>Código Markdown</td>
+            <td>Secuencia, Clases, ER</td>
+            <td>Open Source</td>
+            <td>Web / IDE</td>
+        </tr>
+    </tbody>
+</table>
+
+<hr>
+
+            <h3>⚖️ El Gran Dilema: Trade-off (Sacrificios)</h3>
+            <p>Un arquitecto de software es un negociador. No existe el software perfecto que sea:</p>
+
+            <br>
+
+            <p>1. Infinitamente rápido.</p>
+            <p>2. 100% seguro.</p>
+            <p>3. Totalmente gratis.</p>
+            <p>4. Muy fácil de programar.</p>
+
+            <br>
+
+            <p><strong>Regla de oro:</strong> para ganar algo, siempre hay que sacrificar otra cosa.</p>
+
+<h3>⚖️ Ejemplo de Trade-off</h3>
+
+<div style="display:flex; align-items:center; gap:20px; margin-top:15px;">
+    
+    <div style="flex:2;">
+        <p><strong>Caso:</strong> Quieres que el sistema de notas sea ultra seguro y use reconocimiento facial y doble factor de autenticación (2FA).</p>
+
+        <p><strong>Sacrificio:</strong> Los alumnos tardarán más tiempo en entrar (pérdida de Velocidad/Usabilidad) y el instituto gastará más dinero en servidores (pérdida de Costo).</p>
+    </div>
+
+    <div style="flex:1;">
+        <img src=https://miro.medium.com/1*GGdsvUShlHgQdsb5OhHimg.jpeg alt="Trade Off" width="250">
+    </div>
+
+</div>
+
+<h3>📌 Atributos de Calidad (ASRs)</h3>
+
+<div style="display:flex; align-items:center; gap:20px; margin-top:15px;">
+
+    <div style="flex:2;">
+        <p>
+            Los ASRs (<strong>Architecturally Significant Requirements</strong> – Requisitos Arquitectónicamente Significativos)
+            son las características que definen el éxito del sistema.
+            Vamos a ver los más importantes.
+        </p>
+    </div>
+
+    <div style="flex:1;">
+        <img src=https://i.calameoassets.com/200919002827-ebe8b01e3def42691ebf7d8adcbafa3b/large.jpg alt="ASR" width="250">
+    </div>
+
+</div>
+
+<h3>🟢 Disponibilidad (Availability)</h3>
+
+<div style="display:flex; align-items:center; gap:20px; margin-top:15px;">
+
+    <div style="flex:2;">
+        <p>
+            Es la métrica que indica qué porcentaje del tiempo un sistema está vivo y respondiendo a los usuarios.
+        </p>
+
+        <p>• 99% (Dos nueves): puede estar caído hasta 3.6 días al año.</p>
+        <p>• 99.9% (Tres nueves): puede fallar 8.7 horas al año.</p>
+        <p>• 99.999% (Cinco nueves): estándar de oro, solo 5 minutos al año.</p>
+    </div>
+
+    <div style="flex:1;">
+        <img src=https://docs.oracle.com/cd/E19957-01/821-0058/images/identityMgr_high_availability.gif alt="Disponibilidad" width="250">
+    </div>
+
+</div>
+
+<h3>🔄 ¿Cómo se logra una alta disponibilidad?</h3>
+
+<div style="display:flex; align-items:center; gap:20px; margin-top:15px;">
+
+    <div style="flex:2;">
+        <p>
+            La clave es eliminar los <strong>Puntos Únicos de Fallo (SPOF)</strong>.
+        </p>
+
+        <p>
+            <strong>Redundancia:</strong> Tener copias de todo. Si un servidor falla,
+            otro toma su lugar inmediatamente.
+        </p>
+
+        <p>
+            <strong>Balanceadores de Carga (Load Balancers):</strong>
+            Distribuyen a los usuarios entre los servidores disponibles.
+        </p>
+    </div>
+
+    <div style="flex:1;">
+        <img src=https://i0.wp.com/lab.wallarm.com/wp-content/uploads/2024/05/484.2-min.jpg? alt="Alta Disponibilidad" width="250">
+    </div>
+
+</div>
+
+<h3>📈 Escalabilidad (Scalability)</h3>
+
+<div style="display:flex; align-items:center; gap:20px; margin-top:15px;">
+
+    <div style="flex:2;">
+        <p>
+            Es la capacidad de un sistema para manejar una carga creciente
+            de trabajo (más usuarios, más datos y más transacciones)
+            añadiendo recursos sin degradar el rendimiento.
+        </p>
+
+        <p>
+            Existen dos formas principales de escalar:
+        </p>
+    </div>
+
+    <div style="flex:1;">
+        <img src=https://aodbc.wordpress.com/wp-content/uploads/2013/09/escalabilidad.jpg alt="Escalabilidad" width="250">
+    </div>
+
+</div>
+
+<h4>📈 Existen dos formas principales de escalar</h4>
+
+<div style="display:flex; gap:25px; margin-top:20px;">
+
+    <!-- Columna izquierda -->
+    <div style="flex:1; background:#f9fdfe; padding:15px; border-radius:12px; border:1px solid #d9e8ef;">
+        <h4>🖥️ A. Escalabilidad Vertical (Scaling Up)</h4>
+
+        <p>
+            Consiste en añadir más potencia al servidor que ya tienes
+            (más Memoria RAM, un procesador más rápido o un disco SSD más grande).
+        </p>
+<br>
+        <p>
+            <strong>✅ Ventaja:</strong> Es muy fácil de hacer; no requiere cambiar el código.
+        </p>
+<br>
+        <p>
+            <strong>❌ Desventaja:</strong> Tiene un límite físico (no puedes añadir RAM infinitamente)
+            y es muy caro. Además, si ese único servidor falla, todo se apaga.
+        </p>
+
+    </div>
+
+    <!-- Columna derecha -->
+    <div style="flex:1; background:#f9fdfe; padding:15px; border-radius:12px; border:1px solid #d9e8ef;">
+        <h4>🌐 B. Escalabilidad Horizontal (Scaling Out)</h4>
+
+        <p>
+            Consiste en añadir más servidores en lugar de hacer uno más grande.
+            Es como si en lugar de comprar un camión gigante, contrataras
+            10 camiones pequeños para repartir la carga.
+        </p>
+<br>
+        <p>
+            <strong>✅ Ventaja:</strong> Es prácticamente infinita.
+            Puedes tener miles de servidores pequeños trabajando juntos.
+        </p>
+<br>
+        <p>
+            <strong>❌ Desventaja:</strong> Requiere que tu software esté diseñado
+            para trabajar de forma distribuida (aquí es donde entran los Microservicios).
+        </p>
+
+    </div>
+
+</div>
+
+            
+<h3>🥊 Resiliencia: "Saber caerse y levantarse"</h3>
+
+<div class="info-card">
+    <h4>📖 Concepto</h4>
+
+    <p>
+        La resiliencia no es la capacidad de evitar fallos (eso es imposible),
+        sino la capacidad de un sistema para recuperarse de un fallo y seguir funcionando.
+    </p>
+</div>
+
+<h4>🥊 La Analogía: El Boxeador</h4>
+
+<div class="exercise">
+    <p>
+        Un boxeador no es resiliente porque nunca recibe un golpe.
+        Es resiliente porque, cuando lo mandan a la lona,
+        se levanta antes de que la cuenta llegue a diez
+        y sigue peleando, aunque esté un poco mareado.
+    </p>
+</div>
+
+<h4>💻 ¿Cómo se aplica al Software?</h4>
+
+<p>
+Imagina que tu aplicación necesita consultar el precio del dólar
+en una API externa (un servicio de un tercero).
+</p>
+
+<div style="display:flex; gap:20px; margin-top:15px;">
+
+    <div style="flex:1;">
+        <div class="info-card">
+            <strong>❌ Sistema NO resiliente</strong>
+
+            <p>
+                La API del dólar se cae.
+            </p>
+
+            <p>
+                Tu aplicación muestra una pantalla blanca de error
+                y deja de funcionar.
+            </p>
+        </div>
+    </div>
+
+    <div style="flex:1;">
+        <div class="info-card">
+            <strong>✅ Sistema Resiliente</strong>
+
+            <p>
+                La API del dólar se cae.
+            </p>
+
+            <p>
+                Tu aplicación detecta el fallo,
+                usa el último precio guardado en memoria
+                y le avisa al usuario:
+            </p>
+
+            <p>
+                <em>
+                "Estamos teniendo problemas de conexión,
+                el precio mostrado es de hace 5 minutos".
+                </em>
+            </p>
+
+            <p>
+                La aplicación no murió.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+    <img src=https://biblus.accasoftware.com/es/wp-content/uploads/sites/3/2025/07/Principios-clave-arquitectura-resiliente.jpg alt="Resiliencia" width="250">
+</div>
+
+<hr>
+
+<h3>🛠️ Estrategias Técnicas (Patrones)</h3>
+
+<div class="card-grid">
+
+    <div class="info-card">
+        <strong>⚡ 1. Circuit Breaker (Disyuntor)</strong>
+
+        <p>
+            Funciona igual que los interruptores de luz de una casa.
+        </p>
+
+        <p>
+            Si un servicio empieza a fallar mucho,
+            el sistema "abre el circuito"
+            y deja de llamarlo durante un tiempo.
+        </p>
+
+        <p>
+            El objetivo es evitar que el sistema colapse
+            y que el error se propague a otros servicios.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <strong>🔄 2. Retry (Reintento)</strong>
+
+        <p>
+            Si una petición falla por un problema de red momentáneo,
+            el sistema vuelve a intentarlo automáticamente.
+        </p>
+
+        <p>
+            Generalmente realiza 2 o 3 intentos
+            antes de declarar la operación como fallida.
+        </p>
+    </div>
+
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+    <img src=https://miro.medium.com/v2/resize:fit:914/0*mQfjsV4PHXBzmeDy alt="Patrones de Resiliencia" width="250">
+</div>
+
+<hr>
+
+<h3>🎯 Fiabilidad (Reliability)</h3>
+
+<div class="info-card">
+
+    <p>
+        Es la probabilidad de que un sistema realice las funciones
+        para las que fue diseñado, sin errores,
+        durante un período de tiempo determinado
+        y bajo condiciones específicas.
+    </p>
+
+    <p>
+        En palabras simples para los alumnos:
+        Fiabilidad significa que, si un usuario presiona
+        un botón 100 veces,
+        las 100 veces el sistema haga exactamente
+        lo que se espera,
+        sin comportamientos extraños,
+        sin corromper datos
+        y sin cerrarse inesperadamente.
+    </p>
+
+</div>
+
+<h4>🔍 Diferencia Clave</h4>
+
+<div style="display:flex; gap:20px; margin-top:15px;">
+
+    <div style="flex:1;">
+        <div class="info-card">
+            <strong>🟢 Disponibilidad</strong>
+
+            <p>
+                "La puerta del banco está abierta".
+            </p>
+        </div>
+    </div>
+
+    <div style="flex:1;">
+        <div class="info-card">
+            <strong>🔵 Fiabilidad</strong>
+
+            <p>
+                "Entro al banco,
+                pido mi saldo
+                y el valor que me muestran
+                es el correcto,
+                no uno inventado por un error de código".
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+    <img src=https://img.magnific.com/vector-premium/nube-gris-oscuro-trueno-tormenta-rayo-dibujos-animados-dibujo-ilustracion-vector_613530-125.jpg alt="Fiabilidad" width="250">
+</div>
+
+<hr>
+
+<h3>🏛️ Los Tres Pilares de la Fiabilidad</h3>
+
+<p>
+Para que un software sea fiable,
+debe enfrentarse a tres tipos de errores:
+</p>
+
+<div class="card-grid">
+
+    <div class="info-card">
+
+        <strong>🖥️ A. Errores de Hardware (Hardware Faults)</strong>
+
+        <p>
+            Aunque el software esté perfecto,
+            el disco duro puede quemarse
+            o la memoria RAM puede fallar.
+        </p>
+
+        <p>
+            <strong>Solución Arquitectónica:</strong>
+            Redundancia.
+        </p>
+
+        <p>
+            Si un componente falla,
+            otro debe tomar su lugar
+            sin que el usuario lo note.
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <strong>🐞 B. Errores de Software (Software Errors)</strong>
+
+        <p>
+            Bugs,
+            fugas de memoria (Memory Leaks)
+            o excepciones no manejadas.
+        </p>
+
+        <p>
+            Estos errores son más difíciles de predecir
+            porque son sistemáticos.
+        </p>
+
+        <p>
+            <strong>Solución:</strong>
+            Pruebas automatizadas (Unit Testing),
+            monitoreo constante
+            y aislamiento de procesos.
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <strong>👨‍💻 C. Errores Humanos (Human Errors)</strong>
+
+        <p>
+            Los humanos configuramos mal servidores,
+            borramos tablas accidentalmente
+            o realizamos cambios equivocados.
+        </p>
+
+        <p>
+            <strong>Solución:</strong>
+            Abstracción y Sandboxes.
+        </p>
+
+        <p>
+            Diseñar interfaces donde sea difícil cometer errores
+            y fácil recuperarse de ellos.
+        </p>
+
+        <p>
+            Ejemplo:
+            Botones de "Deshacer".
+        </p>
+
+    </div>
+
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+</div>
+
+<hr>
+
+<h3>📊 ¿Cómo medimos la Fiabilidad?</h3>
+
+<p>
+En el mundo profesional utilizamos dos métricas principales:
+</p>
+
+<div class="card-grid">
+
+    <div class="info-card">
+
+        <strong>📈 1. MTBF (Mean Time Between Failures)</strong>
+
+        <p>
+            Tiempo promedio entre fallos.
+        </p>
+
+        <p>
+            Responde a la pregunta:
+            ¿Cuánto tiempo pasa el sistema funcionando correctamente
+            antes de que algo se rompa?
+        </p>
+
+        <p>
+            Queremos que este valor sea muy alto.
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <strong>⏱️ 2. MTTR (Mean Time To Repair)</strong>
+
+        <p>
+            Tiempo promedio de reparación.
+        </p>
+
+        <p>
+            Responde a la pregunta:
+            Una vez que algo falló,
+            ¿cuánto tardamos en arreglarlo?
+        </p>
+
+        <p>
+            Queremos que este valor sea muy bajo.
+        </p>
+
+    </div>
+
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+</div>
+
+
+<hr>
+
+<h3>🎓 Ejemplo Práctico: Sistema de Calificaciones</h3>
+
+<p>
+Imagina que estás desarrollando el módulo de actas finales
+para registrar las notas de los estudiantes.
+</p>
+
+<div style="display:flex; gap:20px; margin-top:20px;">
+
+    <div style="flex:1;">
+        <div class="info-card">
+
+            <strong>❌ Escenario No Fiable</strong>
+
+            <p>
+                El profesor ingresa la calificación <strong>9.5</strong>.
+            </p>
+
+            <p>
+                El sistema se queda "pensando",
+                ocurre un pequeño error de red
+                y finalmente registra un valor incorrecto.
+            </p>
+
+            <p>
+                En lugar de guardar <strong>9.5</strong>,
+                almacena <strong>0.0</strong> o <strong>9.0</strong>.
+            </p>
+
+            <p>
+                El sistema nunca se cayó,
+                por lo tanto estuvo disponible,
+                pero no fue fiable porque guardó datos erróneos.
+            </p>
+
+        </div>
+    </div>
+
+    <div style="flex:1;">
+        <div class="info-card">
+
+            <strong>✅ Escenario Fiable</strong>
+
+            <p>
+                El profesor ingresa la nota <strong>9.5</strong>.
+            </p>
+
+            <p>
+                El sistema detecta automáticamente
+                el error temporal de red.
+            </p>
+
+            <p>
+                Realiza un reintento seguro,
+                verifica que la información llegó correctamente
+                a la base de datos
+                y valida la integridad del dato.
+            </p>
+
+            <p>
+                Finalmente muestra el mensaje:
+            </p>
+
+            <p>
+                <em>
+                "Calificación guardada correctamente".
+                </em>
+            </p>
+
+            <p>
+                El dato almacenado es exactamente el que ingresó el profesor.
+            </p>
+
+        </div>
+    </div>
+
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+    <img src=https://www.goclases.com/Vista/images/sistema-para-control-de-calificaciones.png
+         alt="Sistema de Calificaciones"
+         width="550">
+</div>
+
+<hr>
+
+<h3>🏧 Actividad Propuesta para la Clase</h3>
+
+<div class="exercise">
+
+    <h4>💭 Caso de Análisis: Cajero Automático</h4>
+
+    <p>
+        Analiza la siguiente situación:
+    </p>
+
+    <p>
+        ¿Qué es peor?
+    </p>
+
+    <ol>
+        <li>
+            Que el cajero esté apagado
+            (<strong>Baja Disponibilidad</strong>).
+        </li>
+
+        <li>
+            Que el cajero te entregue $20,
+            pero descuente $200 de tu cuenta
+            (<strong>Baja Fiabilidad</strong>).
+        </li>
+    </ol>
+
+</div>
+
+<div class="info-card">
+
+    <h4>✅ Resolución del Caso</h4>
+
+    <p>
+        Aunque ambas situaciones son problemáticas,
+        la baja fiabilidad es mucho más peligrosa.
+    </p>
+
+    <p>
+        Si el cajero está apagado,
+        el usuario simplemente no puede utilizar el servicio
+        durante un período de tiempo.
+    </p>
+
+    <p>
+        Sin embargo,
+        si el cajero realiza operaciones incorrectas,
+        el usuario pierde confianza en la institución,
+        se generan reclamos,
+        investigaciones
+        y posibles pérdidas económicas.
+    </p>
+
+    <p>
+        Un sistema disponible pero que produce resultados incorrectos
+        puede ser más dañino que un sistema temporalmente fuera de servicio.
+    </p>
+
+    <p>
+        <strong>Conclusión:</strong>
+        La baja fiabilidad es más grave,
+        porque afecta directamente la integridad de los datos
+        y la confianza de los usuarios.
+    </p>
+
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+    <img src=https://imgv2-2-f.scribdassets.com/img/document/471292372/original/10cab90feb/1?v=1
+         alt="Caso Cajero Automático"
+         width="500">
+</div>
+
+
+<hr>
+
+<h3>💾 Durabilidad: "Que el dato y el sistema perduren"</h3>
+
+<div class="info-card">
+    <p>
+        La durabilidad tiene dos caras en arquitectura:
+    </p>
+
+    <ul>
+        <li><strong>Durabilidad de los Datos:</strong> que la información no se pierda.</li>
+        <li><strong>Durabilidad de la Estructura:</strong> que el software no quede obsoleto con el tiempo.</li>
+    </ul>
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+</div>
+
+<hr>
+
+<h3>🗄️ Durabilidad de Datos (Persistence)</h3>
+
+<div class="info-card">
+
+    <h4>📖 Concepto</h4>
+
+    <p>
+        Es la garantía de que, una vez que el sistema confirma que guardó algo,
+        esa información no se perderá, incluso si ocurre un incendio en el servidor
+        o un corte de energía inesperado.
+    </p>
+
+</div>
+
+<h4>🪨 La Analogía: El Grabado en Piedra</h4>
+
+<div class="exercise">
+
+    <p>
+        Si escribes algo en una pizarra y se moja,
+        el mensaje desaparece.
+    </p>
+
+    <p>
+        Si lo grabas en una piedra,
+        aunque llueva o truene,
+        el mensaje seguirá existiendo.
+    </p>
+
+    <p>
+        La durabilidad es precisamente ese
+        <strong>"grabado en piedra"</strong>.
+    </p>
+
+</div>
+
+<h4>💻 ¿Cómo se aplica al Software?</h4>
+
+<div class="info-card">
+
+    <p>
+        Cuando realizas una transferencia bancaria y la aplicación muestra el mensaje:
+    </p>
+
+    <p>
+        <strong>"Transferencia realizada con éxito"</strong>
+    </p>
+
+    <p>
+        El sistema debe garantizar que la información ya fue escrita
+        en el disco duro y replicada en otros servidores.
+    </p>
+
+    <p>
+        Si el servidor principal falla o se destruye un segundo después,
+        el dinero no puede desaparecer ni perderse.
+    </p>
+
+    <p>
+        Esa garantía es precisamente la durabilidad de los datos.
+    </p>
+
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+</div>
+
+<hr>
+
+<h3>🏛️ Durabilidad Arquitectónica (Longevidad)</h3>
+
+<div class="info-card">
+
+    <h4>📖 Concepto</h4>
+
+    <p>
+        La durabilidad arquitectónica se refiere a qué tan bien envejece un sistema.
+    </p>
+
+    <p>
+        Un software con alta durabilidad es aquel que puede seguir funcionando,
+        adaptándose y recibiendo mejoras incluso después de 5 o 10 años,
+        sin necesidad de reconstruirlo completamente desde cero.
+    </p>
+
+    <p>
+        Una buena arquitectura permite incorporar nuevas funcionalidades,
+        corregir errores y actualizar tecnologías manteniendo la base del sistema.
+    </p>
+
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+    <img src=https://deintasc.com/wp-content/uploads/2025/08/etapas-del-sdlc-visualmente.webp
+         alt="Longevidad del Software"
+         width="250">
+</div>
+
+<hr>
+
+<h3>🧠 Ejercicio de "Pensamiento de Arquitecto"</h3>
+
+<h4>📱 Diseñemos una aplicación de mensajería (tipo WhatsApp)</h4>
+
+<div class="card-grid">
+
+    <div class="info-card">
+
+        <strong>❌ Si falla la Resiliencia</strong>
+
+        <p>
+            El usuario intenta enviar un mensaje.
+        </p>
+
+        <p>
+            Ocurre un micro-corte de Internet.
+        </p>
+
+        <p>
+            La aplicación se congela,
+            se cierra inesperadamente
+            o deja de responder.
+        </p>
+
+        <p>
+            Resultado:
+            Mala experiencia para el usuario.
+        </p>
+
+    </div>
+
+    <div class="info-card">
+
+        <strong>❌ Si falla la Durabilidad</strong>
+
+        <p>
+            El usuario escribe un mensaje.
+        </p>
+
+        <p>
+            La aplicación muestra:
+            <strong>"Mensaje enviado"</strong>.
+        </p>
+
+        <p>
+            Sin embargo,
+            el servidor se reinicia
+            y el mensaje desaparece
+            de la base de datos.
+        </p>
+
+        <p>
+            El destinatario nunca recibe el mensaje.
+        </p>
+
+        <p>
+            Resultado:
+            Pérdida de información crítica.
+        </p>
+
+    </div>
+
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+</div>
+
+<hr>
+
+<h3>💬 Pregunta para Debate</h3>
+
+<div class="exercise">
+
+    <p>
+        Imagina una aplicación bancaria.
+    </p>
+
+    <p>
+        ¿Qué es peor?
+    </p>
+
+    <ol>
+        <li>
+            Que la aplicación no abra durante 5 minutos
+            (Falla de Resiliencia).
+        </li>
+
+        <li>
+            Que se pierda el registro de un depósito de $500
+            (Falla de Durabilidad).
+        </li>
+    </ol>
+
+</div>
+
+<div class="info-card">
+
+    <h4>✅ Respuesta Esperada</h4>
+
+    <p>
+        En la mayoría de sistemas bancarios,
+        la pérdida de información es mucho más grave
+        que una interrupción temporal del servicio.
+    </p>
+
+    <p>
+        Si la aplicación no funciona durante unos minutos,
+        los usuarios pueden esperar.
+    </p>
+
+    <p>
+        Pero si desaparece el registro de un depósito,
+        se compromete la integridad de los datos,
+        la confianza de los clientes
+        y la reputación de la institución.
+    </p>
+
+    <p>
+        Este ejercicio ayuda a comprender que,
+        dependiendo del negocio,
+        algunos atributos de calidad
+        pueden ser más importantes que otros.
+    </p>
+
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+</div>
+
+
+<h3>📄 Informe Técnico de Refactoring – Sistema Académico</h3>
+
+<p><strong>Archivo analizado:</strong> sistema_academico_malo.py</p>
+
+<p><strong>Principios aplicados:</strong> SRP, DRY, KISS, SOLID</p>
+
+<p>
+El sistema original funcionaba correctamente en su salida, pero presentaba problemas arquitectónicos
+que lo hacían frágil y difícil de mantener.
+</p>
+
+<p>
+El refactoring no cambió qué hace el sistema, sino cómo está organizado:
+los mismos estudiantes, las mismas notas, la misma lógica de penalidad para becas
+y el mismo archivo JSON de salida.
+</p>
+
+<p>
+A continuación se detallan los 7 problemas identificados y su solución.
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Problema detectado</th>
+            <th>Código original (antes)</th>
+            <th>Código refactorizado (después)</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        <tr>
+            <td><strong>Variables globales</strong></td>
+
+            <td>
+                BD_ESTUDIANTES, BD_CALIFICACIONES como dicts accesibles
+                desde cualquier función sin control.
+            </td>
+
+            <td>
+                EstudianteRepository y CalificacionRepository encapsulan
+                el acceso a datos con métodos definidos.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>Función Dios (SRP)</strong></td>
+
+            <td>
+                procesar_estudiante_y_nota_y_factura_todo_en_uno()
+                hacía 6 cosas distintas en 80 líneas.
+            </td>
+
+            <td>
+                6 clases separadas:
+                cada una con una sola responsabilidad
+                (académico, financiero, notificaciones, etc.).
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>Código duplicado (DRY)</strong></td>
+
+            <td>
+                El cálculo del promedio
+                (suma + conteo + división)
+                estaba copiado manualmente dos veces.
+            </td>
+
+            <td>
+                calcular_promedio_general()
+                centralizado en RegistroCalificaciones,
+                llamado desde donde se necesite.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>Efecto secundario oculto</strong></td>
+
+            <td>
+                costo_matricula += 50.0
+                modificaba el parámetro de entrada
+                dentro de la función.
+            </td>
+
+            <td>
+                calcular_monto_con_penalidad()
+                retorna un valor nuevo
+                sin tocar nada de lo que recibió.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>Errores silenciosos</strong></td>
+
+            <td>
+                print("ERROR: Nota inválida")
+                + return False
+                — el llamador puede ignorarlo fácilmente.
+            </td>
+
+            <td>
+                raise NotaInvalidaError(),
+                raise EstudianteNoEncontradoError()
+                — no pueden ignorarse.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>Estado inconsistente</strong></td>
+
+            <td>
+                Si la escritura del JSON fallaba,
+                la memoria ya había sido modificada
+                (estado corrupto).
+            </td>
+
+            <td>
+                La persistencia es siempre el último paso;
+                si algo anterior falla,
+                el archivo no se toca.
+            </td>
+        </tr>
+
+        <tr>
+            <td><strong>Acoplamiento de infraestructura</strong></td>
+
+            <td>
+                open("dump_sistema.json")
+                y lógica de email mezclados
+                dentro de la función de negocio.
+            </td>
+
+            <td>
+                ServicioPersistencia y ServicioNotificaciones
+                son clases independientes e intercambiables.
+            </td>
+        </tr>
+
+    </tbody>
+</table>
+
+<hr>
+
+<h3>✅ Resultado</h3>
+
+<p>
+El código pasó de un script plano con una función de 80 líneas
+a una arquitectura en 6 capas
+(Modelos, Excepciones, Repositorios, Servicios,
+Orquestador y Factory).
+</p>
+
+<p>
+Cada clase tiene una única razón para cambiar
+y puede probarse de forma independiente.
+</p>
+
+<div style="text-align:center; margin-top:20px;">
+    <img src=https://learn.microsoft.com/es-es/azure/architecture/example-scenario/mainframe/media/general-mainframe.svg
+         alt="Arquitectura Refactorizada"
+         width="550">
+</div>
+
+
+    <!-- ================= SEMANA 2: ADRs (ejercicios resueltos originales + propuestos + 5 nuevos) ================= -->
+    <div id="semana2" class="week">
+        <div class="week-header"><h2>📄 Semana 2 <span>Documentación y Diseño Arquitectónico</span></h2></div>
+        <div class="week-content">
+
+            <div style="background:#167f8d;color:white;padding:25px;border-radius:8px;margin-bottom:25px;">
+    <h2 style="margin:0;">📚 Agenda de la Sesión</h2>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:15px;">
+
+    <div class="info-card">
+        <h3>01</h3>
+        <p>Documentación como herramienta de comunicación</p>
+    </div>
+
+    <div class="info-card">
+        <h3>02</h3>
+        <p>Documentación para justificar decisiones arquitectónicas</p>
+    </div>
+
+    <div class="info-card">
+        <h3>03</h3>
+        <p>Architecture Decision Records (ADRs)</p>
+    </div>
+
+    <div class="info-card">
+        <h3>04</h3>
+        <p>Ejercicios Resueltos</p>
+    </div>
+
+    <div class="info-card">
+        <h3>05</h3>
+        <p>Ejercicios Propuestos</p>
+    </div>
+
+</div>
+
+<div style="background:#167f8d;color:white;padding:25px;border-radius:8px;margin-top:40px;">
+    <h2 style="margin:0;">📖 Documentación como Herramienta de Comunicación</h2>
+</div>
+
+<div style="display:flex;gap:30px;margin-top:25px;">
+
+    <!-- IZQUIERDA -->
+
+    <div style="flex:1;background:white;padding:25px;border-top:6px solid #0d8aa0;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+
+        <h3 style="color:#0d8aa0;">
+            ¿Qué comunica la documentación?
+        </h3>
+
+        <p>📌 Decisiones de diseño tomadas y sus razones</p>
+
+        <p>🔗 Restricciones del sistema y del negocio</p>
+
+        <p>🧩 Componentes, interfaces y dependencias</p>
+
+        <p>📋 Suposiciones y riesgos identificados</p>
+
+        <p>👥 Expectativas entre equipos y stakeholders</p>
+
+    </div>
+
+    <!-- DERECHA -->
+
+    <div style="flex:1;background:white;padding:25px;border-top:6px solid #23344f;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+
+        <h3 style="color:#23344f;">
+            ¿A quiénes va dirigida?
+        </h3>
+
+        <p><strong>Desarrolladores</strong> — Implementación y mantenimiento</p>
+
+        <p><strong>Arquitectos</strong> — Evolución y coherencia del sistema</p>
+
+        <p><strong>QA / Testing</strong> — Criterios de calidad y cobertura</p>
+
+        <p><strong>Product Owners</strong> — Alcance y viabilidad técnica</p>
+
+        <p><strong>Futuros equipos</strong> — Onboarding y continuidad</p>
+
+    </div>
+
+</div>
+
+<div style="background:#167f8d;color:white;padding:25px;border-radius:8px;margin-top:40px;">
+    <h2 style="margin:0;">🏛️ Documentación para Justificar Decisiones Arquitectónicas</h2>
+</div>
+
+<div class="info-card" style="margin-top:25px;">
+
+    <p>
+        <strong>Problema sin documentación:</strong>
+        El equipo cambia, el contexto se pierde.
+        ¿Por qué usamos esta base de datos?
+        ¿Por qué ese patrón?
+        Nadie lo recuerda.
+    </p>
+
+</div>
+
+<div style="display:flex;gap:20px;margin-top:25px;">
+
+    <div style="flex:1;background:white;padding:25px;border-top:6px solid #17a2b8;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+        <h3>📝 QUÉ</h3>
+        <p>
+            Describe la decisión tomada de forma clara y accionable.
+        </p>
+    </div>
+
+    <div style="flex:1;background:white;padding:25px;border-top:6px solid #28a745;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+        <h3>🤔 POR QUÉ</h3>
+        <p>
+            Captura el razonamiento, las alternativas y las restricciones del momento.
+        </p>
+    </div>
+
+    <div style="flex:1;background:white;padding:25px;border-top:6px solid #ffc107;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+        <h3>⚖️ CONSECUENCIAS</h3>
+        <p>
+            Documenta trade-offs, deuda técnica y compromisos futuros.
+        </p>
+    </div>
+
+</div>
+
+<div class="exercise" style="margin-top:25px;">
+
+    <p>
+        <strong>
+        "Code tells you HOW. Comments tell you WHAT.
+        Documentation tells you WHY."
+        </strong>
+    </p>
+
+    <p>— D. Thomas</p>
+
+</div>
+
+<div style="background:#167f8d;color:white;padding:25px;border-radius:8px;margin-top:40px;">
+    <h2 style="margin:0;">📑 Architecture Decision Records (ADRs)</h2>
+</div>
+
+<div class="info-card" style="margin-top:25px;">
+
+    <h3>ADRs — Capturando el "por qué" de la arquitectura</h3>
+
+    <p><strong>1. Título:</strong> Nombre corto de la decisión (ej: 'Usar PostgreSQL como BD principal')</p>
+
+    <p><strong>2. Estado:</strong> Propuesto / Aceptado / Obsoleto / Reemplazado</p>
+
+    <p><strong>3. Contexto:</strong> Situación y fuerzas que llevaron a tomar la decisión</p>
+
+    <p><strong>4. Decisión:</strong> Lo que se decidió y cómo se implementará</p>
+
+    <p><strong>5. Consecuencias:</strong> Positivas, negativas y compromisos resultantes (trade-offs)</p>
+
+</div>
+
+<div style="background:#f8f9fa;border-left:6px solid #167f8d;padding:25px;margin-top:25px;">
+
+<h3>Plantilla Estándar de un ADR</h3>
+<pre>
+# ADR-001: Usar arquitectura de microservicios para el módulo de pagos
+
+## Estado
+Aceptado
+
+## Contexto
+El módulo de pagos requiere escalabilidad independiente
+y distintos SLAs respecto al resto del sistema.
+
+## Decisión
+Extraer el módulo de pagos como microservicio independiente
+con su propia BD y API REST.
+
+## Alternativas consideradas
+Monolito modular (descartado: acoplamiento alto)
+
+GraphQL gateway
+(descartado: complejidad innecesaria)
+
+## Consecuencias
+
+✅ Escalado independiente
+
+✅ Despliegue autónomo
+
+⚠️ Latencia de red adicional
+
+⚠️ Mayor complejidad ops
+</pre>
+
+</div>
+
+<div style="background:#167f8d;color:white;padding:20px;border-radius:8px;margin-top:40px;">
+    <h2 style="margin:0;">✅ EJERCICIO RESUELTO 1</h2>
+</div>
+
+<div class="exercise" style="margin-top:20px;">
+    <strong>Enunciado:</strong>
+
+    <p>
+        Dado el siguiente escenario, identifica qué tipo de decisión arquitectónica
+        se tomó y escribe el ADR correspondiente.
+    </p>
+
+    <p>
+        "El equipo eligió usar JWT para autenticación stateless en lugar de sesiones
+        en servidor, para permitir escalar horizontalmente la API."
+    </p>
+</div>
+
+<h3>📋 SOLUCIÓN</h3>
+
+<div style="display:grid;gap:15px;">
+
+    <div class="info-card">
+        <strong>Título</strong>
+        <p>ADR-002: Usar JWT para autenticación stateless</p>
+    </div>
+
+    <div class="info-card">
+        <strong>Estado</strong>
+        <p>Aceptado</p>
+    </div>
+
+    <div class="info-card">
+        <strong>Contexto</strong>
+        <p>
+            La API debe escalar horizontalmente.
+            Las sesiones en servidor crean estado compartido
+            que dificulta el escalado.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <strong>Decisión</strong>
+        <p>
+            Usar JSON Web Tokens (JWT) firmados con RS256.
+            Los tokens incluyen claims de identidad
+            y expiran en 1 hora.
+        </p>
+    </div>
+
+    <div class="info-card">
+        <strong>Consecuencias</strong>
+
+        <p>✅ Escalado horizontal sin sesiones compartidas</p>
+
+        <p>✅ Stateless</p>
+
+        <p>⚠️ Imposibilidad de revocar tokens antes de expirar</p>
+
+        <p>⚠️ Payload expuesto en base64</p>
+
+    </div>
+
+</div>
+
+<div style="background:#167f8d;color:white;padding:20px;border-radius:8px;margin-top:50px;">
+    <h2 style="margin:0;">✅ EJERCICIO RESUELTO 2</h2>
+</div>
+
+<div class="exercise" style="margin-top:20px;">
+    <strong>Enunciado:</strong>
+
+    <p>
+        Analiza el siguiente ADR incompleto e identifica qué secciones faltan
+        o están mal formuladas. Justifica cada observación.
+    </p>
+</div>
+
+<div style="display:flex;gap:25px;margin-top:25px;">
+
+    <!-- IZQUIERDA -->
+
+    <div style="flex:1;background:#f8f9fa;padding:25px;border-left:6px solid #167f8d;">
+
+<pre>
+# ADR: Base de datos
+
+## Estado:
+Aceptado
+
+## Decisión:
+MongoDB
+
+[sin contexto]
+
+[sin consecuencias]
+
+[sin alternativas]
+</pre>
+
+    </div>
+
+    <!-- DERECHA -->
+
+    <div style="flex:1;background:#fff5f5;padding:25px;border-left:6px solid #dc3545;">
+
+        <h3>❌ Problemas identificados</h3>
+
+        <p>
+            ❌ Título genérico — no especifica la decisión real
+        </p>
+
+        <p>
+            ❌ Falta el Contexto — ¿qué problema se resolvía?
+        </p>
+
+        <p>
+            ❌ Decisión sin justificación — solo nombra la tecnología
+        </p>
+
+        <p>
+            ❌ No hay Alternativas evaluadas
+        </p>
+
+        <p>
+            ❌ No hay Consecuencias ni trade-offs documentados
+        </p>
+
+    </div>
+
+</div>
+
+<div class="info-card" style="margin-top:20px;">
+
+    <strong>💡 Conclusión</strong>
+
+    <p>
+        Un ADR debe capturar el CONTEXTO (fuerzas)
+        y las CONSECUENCIAS (trade-offs),
+        sin ellos pierde su valor principal.
+    </p>
+
+</div>
+
+<div style="background:#167f8d;color:white;padding:20px;border-radius:8px;margin-top:50px;">
+    <h2 style="margin:0;">✅ EJERCICIO RESUELTO 3</h2>
+</div>
+
+<div class="exercise" style="margin-top:20px;">
+    <strong>Enunciado:</strong>
+
+    <p>
+        Completa la siguiente tabla comparativa entre un equipo que usa ADRs
+        y uno que no los usa, considerando tres escenarios reales.
+    </p>
+</div>
+
+<table style="margin-top:20px;">
+
+    <thead>
+
+        <tr>
+            <th>Escenario</th>
+
+            <th style="background:#dc3545;color:white;">
+                Sin ADRs
+            </th>
+
+            <th style="background:#28a745;color:white;">
+                Con ADRs
+            </th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr>
+
+            <td>
+                Nuevo dev ingresa al equipo
+            </td>
+
+            <td style="background:#ffe5e5;">
+                Pregunta por qué se usó X.
+                Nadie recuerda.
+                Lee código durante días.
+            </td>
+
+            <td style="background:#e8f8ec;">
+                Lee ADR-005.
+                En 15 min entiende el contexto
+                y las restricciones.
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>
+                Se propone cambiar la arquitectura
+            </td>
+
+            <td style="background:#ffe5e5;">
+                Debate interminable.
+                Sin contexto,
+                opiniones sin base.
+            </td>
+
+            <td style="background:#e8f8ec;">
+                El equipo revisa el ADR original,
+                evalúa si las fuerzas cambiaron
+                y documenta la nueva decisión.
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>
+                Auditoría de calidad / seguridad
+            </td>
+
+            <td style="background:#ffe5e5;">
+                No hay evidencia de decisiones.
+                Difícil justificar ante externos.
+            </td>
+
+            <td style="background:#e8f8ec;">
+                Los ADRs sirven como evidencia
+                de due diligence arquitectónico.
+            </td>
+
+        </tr>
+
+    </tbody>
+
+</table>
+
+<div style="background:#167f8d;color:white;padding:25px;border-radius:8px;margin-top:50px;">
+    <h2 style="margin:0;">📝 EJERCICIOS PROPUESTOS</h2>
+    <p style="margin-top:10px;">Aplica lo aprendido — Documentación y ADRs</p>
+    <p>Semana 2 · Desarrollo de Software</p>
+</div>
+
+<!-- EJERCICIO 1 -->
+
+<div style="background:white;padding:25px;margin-top:25px;border-top:6px solid #17a2b8;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+
+    <h3>📝 EJERCICIO PROPUESTO 1 — Redacción de ADR</h3>
+
+    <h4>Escenario</h4>
+
+    <p>
+        Eres arquitecto de software en una startup de e-commerce.
+        El equipo debe decidir si usar una arquitectura basada en eventos
+        (Kafka/RabbitMQ) o llamadas REST síncronas para comunicar el servicio
+        de órdenes con el servicio de inventario.
+    </p>
+
+    <p>
+        La startup tiene 3 devs, bajo presupuesto y necesita salir
+        a producción en 2 meses.
+    </p>
+
+    <h4>Tareas</h4>
+
+    <ol>
+        <li>Identifica las fuerzas (context) que influyen en esta decisión (mínimo 4).</li>
+        <li>Elige una de las dos opciones y justifica tu elección.</li>
+        <li>Documenta la decisión completa en formato ADR (usa la plantilla estándar).</li>
+        <li>Indica al menos 2 consecuencias positivas y 2 negativas de tu decisión.</li>
+        <li>Señala bajo qué circunstancias futuras este ADR debería ser revisado o reemplazado.</li>
+    </ol>
+
+</div>
+
+<!-- EJERCICIO 2 -->
+
+<div style="background:white;padding:25px;margin-top:25px;border-top:6px solid #28a745;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+
+    <h3>📝 EJERCICIO PROPUESTO 2 — Análisis y Mejora de ADR</h3>
+
+    <h4>ADR entregado</h4>
+
+    <div style="background:#f8f9fa;padding:20px;border-left:5px solid #28a745;">
+
+        <p><strong>Título:</strong> Usar React para el frontend</p>
+
+        <p><strong>Estado:</strong> Aceptado</p>
+
+        <p><strong>Contexto:</strong> El equipo sabe React</p>
+
+        <p><strong>Decisión:</strong> Usaremos React</p>
+
+        <p><strong>Consecuencias:</strong> Positivo: rápido de implementar</p>
+
+    </div>
+
+    <h4 style="margin-top:20px;">Tareas</h4>
+
+    <ol>
+        <li>Lista todos los problemas de calidad de este ADR (mínimo 5 problemas).</li>
+
+        <li>
+            Reescribe el ADR completo mejorando TODAS las secciones.
+            Inventa el contexto necesario de forma coherente.
+        </li>
+
+        <li>
+            Agrega una sección de "Alternativas Consideradas"
+            con al menos 2 opciones y razones de descarte.
+        </li>
+
+        <li>
+            Evalúa:
+            ¿Este ADR sirve como documentación de comunicación
+            para un PM no técnico? ¿Por qué?
+        </li>
+    </ol>
+
+</div>
+
+<!-- EJERCICIO 3 -->
+
+<div style="background:white;padding:25px;margin-top:25px;border-top:6px solid #ffc107;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+
+    <h3>📝 EJERCICIO PROPUESTO 3 — Caso de Estudio: Migrate or Stay?</h3>
+
+    <h4>Caso</h4>
+
+    <p>
+        TechBank, un banco regional, tiene un monolito Java de 15 años.
+        El CTO propone migrar a microservicios.
+    </p>
+
+    <p>
+        El equipo tiene ADRs de las últimas 3 decisiones clave del sistema
+        (BD Oracle, Spring MVC, SOAP).
+    </p>
+
+    <p>
+        Sin embargo, no documentaron por qué eligieron el diseño monolítico original.
+        Ahora el equipo debate si migrar y nadie tiene certeza de las restricciones
+        que llevaron al diseño actual.
+    </p>
+
+    <h4>Tareas</h4>
+
+    <ol>
+        <li>
+            ¿Qué consecuencias tiene la falta de ADRs históricos
+            para la decisión de migración?
+            (mínimo 3 consecuencias concretas).
+        </li>
+
+        <li>
+            Propón un ADR que capture la decisión original
+            de arquitectura monolítica
+            (reconstruye el contexto probable del año de creación).
+        </li>
+
+        <li>
+            Escribe un nuevo ADR para la decisión de migración
+            a microservicios.
+            Incluye explícitamente cómo el ADR anterior influye.
+        </li>
+
+        <li>
+            Diseña un proceso de 3 pasos para que TechBank adopte ADRs
+            de aquí en adelante,
+            incluyendo quién aprueba,
+            dónde se almacenan
+            y cuándo se revisan.
+        </li>
+    </ol>
+
+</div>
+
+<!-- EJERCICIO 4 -->
+
+<div style="background:white;padding:25px;margin-top:25px;border-top:6px solid #dc3545;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+
+    <h3>📝 EJERCICIO PROPUESTO 4 — Avanzado: Cadena de ADRs</h3>
+
+    <p>
+        <strong>Contexto:</strong>
+        Desarrollarás una cadena de ADRs interrelacionados
+        para un sistema de streaming de video.
+    </p>
+
+    <p>
+        Cada decisión debe referenciar las anteriores
+        y justificar cómo las restricciones previas influyen.
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;">
+
+        <div class="info-card">
+            <strong>ADR-001: Almacenamiento de videos</strong>
+            <p>
+                ¿S3, CDN propio, o filesystem distribuido?
+                Considera latencia, costo y escala.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <strong>ADR-002: Protocolo de streaming</strong>
+            <p>
+                ¿HLS, DASH, RTMP?
+                Referencia ADR-001.
+                Considera compatibilidad de browsers.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <strong>ADR-003: Estrategia de caché</strong>
+            <p>
+                ¿Redis, Varnish, CDN edge?
+                Referencia ADR-001 y ADR-002.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <strong>ADR-004: Manejo de usuarios concurrentes</strong>
+            <p>
+                ¿WebSockets, Server-Sent Events, polling?
+                Referencia toda la cadena.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- RUBRICA -->
+
+<div style="background:#167f8d;color:white;padding:25px;border-radius:8px;margin-top:50px;">
+    <h2 style="margin:0;">📊 Rúbrica de Evaluación — ADRs</h2>
+</div>
+
+<table style="margin-top:20px;">
+
+    <thead>
+
+        <tr>
+            <th>Criterio</th>
+            <th>Insuficiente (1)</th>
+            <th>Básico (2-3)</th>
+            <th>Competente (4)</th>
+            <th>Excelente (5)</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr>
+            <td><strong>Contexto</strong></td>
+            <td>Ausente</td>
+            <td>Vago, sin fuerzas claras</td>
+            <td>Fuerzas identificadas</td>
+            <td>Fuerzas priorizadas y justificadas</td>
+        </tr>
+
+        <tr>
+            <td><strong>Decisión</strong></td>
+            <td>Solo nombre de tecnología</td>
+            <td>Con mínima justificación</td>
+            <td>Justificada con razones técnicas</td>
+            <td>Justificada + alternativas evaluadas</td>
+        </tr>
+
+        <tr>
+            <td><strong>Consecuencias</strong></td>
+            <td>Ausentes</td>
+            <td>Solo positivas</td>
+            <td>Positivas y negativas</td>
+            <td>Trade-offs priorizados + plan de mitigación</td>
+        </tr>
+
+        <tr>
+            <td><strong>Comunicación</strong></td>
+            <td>Incomprensible</td>
+            <td>Solo para técnicos</td>
+            <td>Claro para equipo mixto</td>
+            <td>Claro para cualquier stakeholder</td>
+        </tr>
+
+        <tr>
+            <td><strong>Formato ADR</strong></td>
+            <td>Sin estructura</td>
+            <td>Estructura parcial</td>
+            <td>Estructura completa</td>
+            <td>Completo + referencias a otros ADRs</td>
+        </tr>
+
+    </tbody>
+
+</table>
+
+<!-- PUNTOS CLAVE -->
+
+<div style="background:#167f8d;color:white;padding:25px;border-radius:8px;margin-top:50px;">
+    <h2 style="margin:0;">📌 Puntos Clave de la Semana 2</h2>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:25px;">
+
+    <div class="info-card">
+        📄 La documentación ES comunicación — no un artefacto burocrático.
+    </div>
+
+    <div class="info-card">
+        🧩 Los ADRs capturan el PORQUÉ, no solo el qué o el cómo.
+    </div>
+
+    <div class="info-card">
+        ⚖️ Sin contexto y consecuencias, un ADR no tiene valor real.
+    </div>
+
+    <div class="info-card">
+        🔄 Los ADRs deben revisarse cuando cambian las fuerzas que los motivaron.
+    </div>
+
+    <div class="info-card" style="grid-column:span 2;">
+        🏗️🧩 Una cadena de ADRs coherente = arquitectura comprensible por cualquier equipo.
+    </div>
+
+</div>
+
+<div style="background:#167f8d;color:white;padding:25px;border-radius:8px;margin-top:50px;">
+    <h2 style="margin:0;">💻 Casos Prácticos de Clase</h2>
+    <p>Ejemplos de ADRs aplicados a problemas reales</p>
+</div>
+
+<div style="background:white;padding:25px;margin-top:25px;border-top:6px solid #17a2b8;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+
+<h3>🏫 Caso 1 — Sistema Académico Institucional</h3>
+
+<p>
+El instituto necesita almacenar información de estudiantes,
+materias, matrículas y calificaciones.
+La información debe ser consistente y soportar miles de registros.
+</p>
+
+<div style="background:#f8f9fa;padding:20px;border-left:5px solid #17a2b8;">
+
+<h4>ADR-001: Usar PostgreSQL como Base de Datos Principal</h4>
+
+<p><strong>Estado:</strong> Aceptado</p>
+
+<p><strong>Contexto:</strong>
+El sistema manejará información académica crítica.
+Se requiere integridad referencial y transacciones ACID.
+</p>
+
+<p><strong>Decisión:</strong>
+Utilizar PostgreSQL como base de datos principal.
+</p>
+
+<p><strong>Alternativas consideradas:</strong></p>
+
+<ul>
+<li>MySQL</li>
+<li>MongoDB</li>
+</ul>
+
+<p><strong>Consecuencias:</strong></p>
+
+<p>✅ Soporte transaccional robusto</p>
+<p>✅ Integridad de datos</p>
+<p>⚠️ Mayor complejidad que MongoDB</p>
+<p>⚠️ Requiere diseño relacional adecuado</p>
+
+</div>
+</div>
+
+<div style="background:white;padding:25px;margin-top:25px;border-top:6px solid #28a745;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+
+<h3>🛒 Caso 2 — Plataforma de Comercio Electrónico</h3>
+
+<p>
+La empresa necesita una API que pueda escalar rápidamente
+durante eventos de alta demanda.
+</p>
+
+<div style="background:#f8f9fa;padding:20px;border-left:5px solid #28a745;">
+
+<h4>ADR-002: Usar JWT para Autenticación</h4>
+
+<p><strong>Estado:</strong> Aceptado</p>
+
+<p><strong>Contexto:</strong>
+La API debe escalar horizontalmente sin depender
+de sesiones almacenadas en servidor.
+</p>
+
+<p><strong>Decisión:</strong>
+Implementar autenticación mediante JWT.
+</p>
+
+<p><strong>Alternativas consideradas:</strong></p>
+
+<ul>
+<li>Sesiones tradicionales</li>
+<li>OAuth Session Storage</li>
+</ul>
+
+<p><strong>Consecuencias:</strong></p>
+
+<p>✅ Escalabilidad horizontal</p>
+<p>✅ Menor uso de memoria en servidor</p>
+<p>⚠️ Difícil revocación de tokens</p>
+<p>⚠️ Gestión cuidadosa de expiración</p>
+
+</div>
+</div>
+
+<div style="background:white;padding:25px;margin-top:25px;border-top:6px solid #ffc107;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+
+<h3>🏥 Caso 3 — Sistema Hospitalario</h3>
+
+<p>
+El hospital necesita entregar una primera versión
+en menos de cuatro meses.
+</p>
+
+<div style="background:#f8f9fa;padding:20px;border-left:5px solid #ffc107;">
+
+<h4>ADR-003: Arquitectura Monolítica Modular</h4>
+
+<p><strong>Estado:</strong> Aceptado</p>
+
+<p><strong>Contexto:</strong>
+Equipo pequeño, tiempo limitado
+y necesidad de entrega rápida.
+</p>
+
+<p><strong>Decisión:</strong>
+Construir un monolito modular.
+</p>
+
+<p><strong>Alternativas consideradas:</strong></p>
+
+<ul>
+<li>Microservicios</li>
+<li>SOA</li>
+</ul>
+
+<p><strong>Consecuencias:</strong></p>
+
+<p>✅ Desarrollo más rápido</p>
+<p>✅ Menor complejidad operativa</p>
+<p>⚠️ Escalabilidad limitada</p>
+<p>⚠️ Mayor tamaño del sistema con el tiempo</p>
+
+</div>
+</div>
+
+<div style="background:white;padding:25px;margin-top:25px;border-top:6px solid #dc3545;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+
+<h3>🏦 Caso 4 — Plataforma Bancaria</h3>
+
+<p>
+El banco requiere reforzar la seguridad
+de las cuentas de sus clientes.
+</p>
+
+<div style="background:#f8f9fa;padding:20px;border-left:5px solid #dc3545;">
+
+<h4>ADR-004: Implementar MFA</h4>
+
+<p><strong>Estado:</strong> Aceptado</p>
+
+<p><strong>Contexto:</strong>
+Incremento de intentos de acceso no autorizado.
+</p>
+
+<p><strong>Decisión:</strong>
+Implementar autenticación multifactor.
+</p>
+
+<p><strong>Alternativas consideradas:</strong></p>
+
+<ul>
+<li>Solo contraseña</li>
+<li>Preguntas de seguridad</li>
+</ul>
+
+<p><strong>Consecuencias:</strong></p>
+
+<p>✅ Mayor seguridad</p>
+<p>✅ Reducción de accesos fraudulentos</p>
+<p>⚠️ Mayor tiempo de inicio de sesión</p>
+<p>⚠️ Costos de implementación</p>
+
+</div>
+</div>
+
+<div style="background:white;padding:25px;margin-top:25px;border-top:6px solid #6f42c1;box-shadow:0 3px 10px rgba(0,0,0,.1);">
+
+<h3>🎥 Caso 5 — Plataforma de Streaming</h3>
+
+<p>
+La plataforma tendrá usuarios distribuidos
+en diferentes países.
+</p>
+
+<div style="background:#f8f9fa;padding:20px;border-left:5px solid #6f42c1;">
+
+<h4>ADR-005: Uso de CDN Global</h4>
+
+<p><strong>Estado:</strong> Aceptado</p>
+
+<p><strong>Contexto:</strong>
+Se requiere minimizar la latencia
+en la reproducción de videos.
+</p>
+
+<p><strong>Decisión:</strong>
+Utilizar una CDN global para distribuir contenido.
+</p>
+
+<p><strong>Alternativas consideradas:</strong></p>
+
+<ul>
+<li>Servidor central único</li>
+<li>Servidores regionales propios</li>
+</ul>
+
+<p><strong>Consecuencias:</strong></p>
+
+<p>✅ Menor latencia</p>
+<p>✅ Mejor experiencia de usuario</p>
+<p>⚠️ Costos adicionales</p>
+<p>⚠️ Dependencia de proveedor externo</p>
+
+</div>
+</div>
+
+    <!-- ================= SEMANA 3: ESTILOS + ISO + SINKHOLE + MICROKERNEL ================= -->
+<!-- ================= SEMANA 3 ================= -->
+
+ <div id="semana3" class="week">
+        <div class="week-header"><h2>📌 Semana 3 <span>Estilos arquitectonicos I (Capas, Microkernel, Pizarra)</span></h2></div>
+        <div class="week-content">
+
+
+<!-- FUNDACIÓN -->
+
+<div style="background:white;padding:30px;margin-top:30px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.1);">
+
+    <h2 style="color:#0b4f8a;">
+        🏛️ La Fundación Estructural
+    </h2>
+
+    <p>
+        Organizando la complejidad mediante niveles de abstracción
+    </p>
+
+</div>
+
+<div style="display:flex;gap:40px;align-items:center;margin-top:40px;">
+
+    <div style="flex:2;">
+
+        <h2 style="color:#0b4f8a;">
+            🧩 Arquitectura en Capas (N-Tier)
+        </h2>
+
+        <p>
+            Es el estilo clásico más utilizado. Organiza el sistema en grupos de responsabilidades horizontales.
+        </p>
+
+        <p>
+            • Aislamiento: Las capas superiores dependen de las inferiores.
+        </p>
+
+        <p>
+            • Seguridad: Cada capa actúa como una barrera de validación.
+        </p>
+
+        <p>
+            • Mantenibilidad: Permite cambiar la DB sin tocar la UI.
+        </p>
+
+    </div>
+
+    <div style="flex:1;text-align:center;">
+
+        <img src="https://lh6.ggpht.com/diego.rojas/SP6HQzVMdaI/AAAAAAAAAFk/Xz4c6u1erEo/image_thumb19.png?imgmax=800" width="350">
+
+    </div>
+
+</div>
+
+<div style="margin-top:60px;">
+
+    <h2 style="color:#0b4f8a;">
+        🔌 Sistemas Evolutivos
+    </h2>
+
+    <p>
+        Flexibilidad extrema mediante el uso de Plug-ins
+    </p>
+
+</div>
+
+
+<div style="display:flex;gap:40px;align-items:center;">
+
+    <div style="flex:2;">
+
+        <h2 style="color:#0b4f8a;">
+            Arquitectura de Microkernel
+        </h2>
+
+        <p>
+            También conocida como Arquitectura de Plug-ins. Separa el núcleo básico de las funcionalidades adicionales.
+        </p>
+
+        <p>
+            • Core System: Contiene la lógica mínima y esencial.
+        </p>
+
+        <p>
+            • Plug-ins: Componentes independientes que añaden valor.
+        </p>
+
+        <p>
+            • Escalabilidad: Ideal para aplicaciones de escritorio y navegadores.
+        </p>
+
+    </div>
+
+    <div style="flex:1;text-align:center;">
+
+        <img src=https://reactiveprogramming.io/_next/image?url=%2Ffigures%2Fmicrokernel.png&w=1920&q=75 width="350">
+
+    </div>
+
+</div>
+
+<div style="margin-top:60px;">
+
+    <h2 style="color:#0b4f8a;">
+        🧠 Inteligencia Colectiva
+    </h2>
+
+    <p>
+        Colaboración de expertos sobre una base de datos común
+    </p>
+
+</div>
+
+
+<div style="display:flex;gap:40px;align-items:center;">
+
+    <div style="flex:2;">
+
+        <h2 style="color:#0b4f8a;">
+            Patrón de Pizarra (Blackboard)
+        </h2>
+
+        <p>
+            Útil para problemas donde no hay una solución determinista (Sistemas Expertos, IA, Reconocimiento de Voz).
+        </p>
+
+        <p>
+            • Pizarra: Memoria global donde reside el problema.
+        </p>
+
+        <p>
+            • Expertos: Módulos que saben resolver partes del problema.
+        </p>
+
+        <p>
+            • Controlador: Decide qué experto actúa en cada momento.
+        </p>
+
+    </div>
+
+    <div style="flex:1;text-align:center;">
+
+        <img src=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASsAAACoCAMAAACPKThEAAABO1BMVEX///92dnbg4OCJr4njm5ubm+fms7P++vrm5vfP5s/A08C20rbVSUlkZNppad5fnV/pqan19fXy2NjY2PPcj4/ilpb44OC4uLiFhd/7+//o9Oj7/vvp6elooGjW1tYAAADz8/3R0fZQllCBgYFQUNfLy8uIiIja2tryyMhtbW1hYWGmpqbbdnaQkJCwsLDExMScnJxcXFxPT08AdwAAagBCQkLEAAAAAMu1te8AegCjv6MnJyfWX1+hw6GRuJHl8eUdex1DlEMAZAA7Ozvghob87OzIMDDKFBQyMtKlpesiItK8vPDL5ctlnmXS4NIzijN8sXyUw5Sw0rAoiShSlFKJuYl2pXY4iDgXFxdhhWGueHjGkJDOQUHTVFTMKCjUZ2doaIPZ2et4eN5DQ9UrK9M5OdXZxMSbT09gYKON3vcKAAANFElEQVR4nO2dC1vayBqAv0QKInvUsdW0MMRLOglJzIV7UYG6orbWVXux7jnb2nPW7p7z/3/B+QZwqxU0QhqEndfnIXFIMpOXbyaTEDIAAoFAIBAIBAJBYypC0qPe2+FYO0xGxi/JUe/tcKxlostrSrgKjHAVHOEqOMJVcCbKFTnKQOao2WOx5rfE9NG1d9JHR98v3I+JcvWu2MwcH/dytZ29stDVN9LHL4snAfOaKFep983t4zSkUvUpFFafegczdUg2MkeNuRNITzVw2UbjbQ0yjcZMCppTjba5ZCkNhzifqc9Asp6eSk2lk3zZTHuFK0yWq+L7n3F/sqXGWg3WjhvFt8laeq7UPM3OnaRrjY/bkH3ZeFmD47NGaS5Zq2fXIF0q1jNQLzbWtjPbb6F+3CydbaR+bpxt4wpT76/JmixXpQ/Z4wxks3BYSxaTUK+lt9+9P367djh3kiq9LBaTtXfwrpauHcFJts4Tmhg9a8X08VtolpJrdahvN0uHcLqNGzssvXyJ81eYLFe1Zrp4CtkTdNUsHsLb93D6frtee5/mro6OZjLoCgXWktxVsYkJ9Syki6nt07arU7SEUzg9hkzzsHTUnJncuHpXa0KjlEJXqWIm+/JjEVurn0+axW1Ywzo492ENTosfsQ7OnX2sZZu1X87msLHKztXS74ofz+Yy2eLH4nYTa3GymD1bS9c+zB1PrqtmClvkjdTMDDQ3MpDawN5AZqMJqSNIzUB6A9NgYyOZyjTWkidzuAxPwFc8DhxtpPiy/M16mie2t7Rx/cLCRLkKykmpVBpgv/+WroCkyQBr/T1dDYZwFRzhKjjj7uoMj3pRMe7XkD+komNuzF1l714kNMbqexzP7M64uk87c9ko26sxcuUXpO6cXFa7c8JVbwi9dOUabndOuOrDX66+IVz1IZArxjpTrzMhuq75GIlXTmpsnCfu9+tdviUz1ucEaKxcyeaNpJuubLs9IVZ3nTxq08Ck35bIc1c3N8UpEJASVOud/Vi5ohgMrkztK0nclYz7VpAtzVTQplawQddN1d1UiKZLlKIr5oNJDFPTgEiSBhbx8rQgSS6opuYA1XQTF9OYK2ll4mEQ+mrP7MfKVQ8uXZVljBZTllRwXNUDRQKTR5iq0U1dL3gYVyjFVB0Gimq6UoJgBJkUo033FJX4Pi2DIQGm+liFua8eTI4rfNEVk4DnEt30JaxkkqlrEo8reQfjypMciVm8KhZ+dTDAMHz44oota6bjUxMUNCRRyQBQ9Z55TYgrUuZtmalioLi244FhoitHhYTHXZEymEYZQGP4PmUWkRhvzjTVImC7aEfhrpjOmzJcCZjTM69JcAWa7+zIZUf30ZFbtlXL1QpQQE2uxOim65oeWFTy7YJCLVuiBSLv0E3H0bGq2hLYmmvpFN05jrNDPGwNba9nXqG58vKmdRPzEqmNxtF13eH4iI24rqsgnuex71AvMdrIXehfENJ2lcAZis048P4qId2X9hQPCJS/8hnSTeL/Ip3FgS8B7URor2YB+dHHQUUhHeg15CsYl6jfg15QlceVKajOtdv4HZwOegftOv+87DPQ3m3M/cFi9D4MhukqpA3dj7HstwtXwRGugiNcBUe4Co5wFRzhKjjCVXCEq+AIV8ERroIjXAVHuAqOcBWcEbk6nhuEjwOtVRxzVwPxLD/ILZDhMU6u3OXeF9SjYpxc7SwvjzSwxsiVsry83PsbwKgKMD6ulnfK5U5gWd0r67LvRFn88XHluaARhsWl+bLRSSK2lYiwBOPjCpHaUUWI/pcr1ue7mx/CGLoC0IyRZC9cBWc8XUVZ874xlq5cmd/TpUQdXWPpakQIV3dSvrwPU7i6AyMvXAWFfLu/V7i6E0u4CkzHFSHc1WgPLvdhpK4Kvmv7+VEUYCBG48rv5OotI6PpBA/CaPtX5eVla5T534/RuvLGKaxG3W/f6f1joIdJaK6W4oPwr98GWm0hpELfj9BcPVmcj4wn6yEV+n6E5yoX0oYCsCRcBUa4Co5wFRzhKjgT7SrB4ZNrafBdyvdv9mWiXcUqSAs+X93H1md8iZ/3lhKv3JbXRLua3wfIVXa3WrAbj+/iPPYmn2xBLhf/lIsvAU9FZ7yPuYRpEM/xFfozWlds6A3d4Wph4cln2GolPn359DmxuL9VyS1uxSsL8crnz/u7C5WtT1uJJ3tfKgvzlc+x+cqXvfPb8hqpK3dz6PC63VVlb+98i7vCSNrbPZ+Hpd3F/UoM6+AuVOZbW7C0n1vIfank5jFhfx4eblwp/vC3993uCsNkdz+31VqoxFp7OIdpi5Uv5xDfS8B5bH0dds/jP23F93PznxKwH3/Q7dUPdhWr4ElcZWGrFa9gXCXW9+YrscWtxKdYvLL+pLIUr8TWz5cqrRbG1U8JWN+LnT/YuPrhrnLrSA5icYit51q7sLg+D/EYLLRyi/OYju9jYm49HsvlFrGRb7XirdvymmhXITNaVwXh6m66roa/kvv3cTU8sb2fImPv1tbshxFev30hERkLiyEV+n6E52oppA0FYGlYV9MD8e//DLTasxvZR+lq6Lh6NRsd1dUb2Y+Vq+c3P+sfxtNxd7USRjGCcbcr2r0uRUAO/9vaCXPVvRuN2cJVH1ey7lCgusMf9+dRYEwqyDi1NQaG52Cyq4Vxc9okuEqUgSikkJDL6EpXwXcxriRZV0DylDy4vm2DQnts755MgivQTNZ+zKZFJOpwV54NGn+Gp+ooNr4YBTuMO+ijcvX6oPr7tSVXnl759/mbQBvp214ZrqV0Xek3XDEJiJoPoRJG5Op1dfXx1995z/UZrEzjH7w4eMxn8L9pgK8vAuXVrw76QPO0QNUCtu22Swqu6mAddLAisrYrz0N/99qrnkTj6tkBykBBj6rVi5UX1YvqxfRB9eJ19eAfj19Vqy/g1VCuwHB8bNt9G8AjYPvMAF9lBBTHAEMF6oEbyi85o3G10ulxPz5YhYunb6or0werq1/hTXUaZmf55I/hXEVEpHG1+moFns6+OIDpV+jq2ZsqPLt4gQYfC1dX6LRX0wePHh+8ftNxdbCK0uDpq+mnf6wMWQcjIsLj4OwKrP5RfQRvLmD6+erKxcXrC6ydv1efTw99HIyGiehfRYRwFZyhr/WN2NVvlhQZ1m9Dln/Urv6UI+PP2JDlF3UwOOK6aHBe/SMyZr+OuavZKONq+kaScNUH4So4wlVwhKvg9HMl37JOe8yUEC62Q0iuEj3KwodvCZt+rtT+Wak+gG6E84yBUFzJN4fak3XQQpfVz5VCGNM9AN9RwfMcPiCYzh/bxq8iF2SDfxcWRvbhuNKA6PxH6r4jY2F1LKxGf8ADI/q54mM6gWVgvi4xfdCYp4FtU4ugNx90FcB+ENeQO65Igcj59ihdsoWFVfmgjsQMO7D6uTKpboDDlDKjIFFguuSqSp4PdsVH6ONPZegz8Nz9CMmVygeJY3msDm67sO3By8xwmtRv3OoKa53sFQyt7UphTHWFq+t066CmgqYoMkhM4t90eTooDtZB1VT1h1YHJbLD66DJwJJNG8yI66BCPAqeTBxssSSbu/F0l7ftPiR8xgdGfDhtO/F42w68bafdwmpyhG37VXoEsy6H2Gcg/m29udu50RftPOAm0j7DVXrU+xD7osTfLAy+gRuuureLRdkXjYilJ/bm8rJHBiXzEM5xImLpv/wBR+bgF+z/99Bc0UInsP9qV3TqDv+bTg7WQXtn2b57wX70iiuHgCLpVv9fkBCt33DXt9L33DkBMqEyQzuU8Z4LY4QUlM4Q5thzJ+E0nbxtJ+7O4BtoHwdlgw+LzlgC1AQYcoFRE/fAbhea37lJ+Z4QwgxM5Xvks4GOkv1c5Sme10gSMyk1mZMnuudJNK8QTXGd8LpX3T7DEO1wu3+149kaOLaiEcdnJroieYdgVfB9TyKmDI7iWozvh6JKTFMT2PNKDND76t9vx46wZgBzbJd361SiF6hEmcQfEM/z6TMG8j0J7ToDFgq7fAz4QzyxeNT9dRONoS5PQlee64JiA3akZTDMdgUcoFd/qyudYjkcDxIStXSiyRL18o5jyxZ3Fcq4t2FdZ4ACy/uOTcHB/oeJlZI3siq6chV05XNX7VvrsPi+p7Zd3b9P19eVDAVVUjB8mQZqHrOlZarJ/OTBxPgC/jGFQGhxVaYYTRj3puujK5rnnzIpYIwZeK5mcVeqhFJ9D89jCX+smRVeHcR4cgxN03x+d7bjEFvzHRlrvyph3rxhdAbva18hFFeUDyQPhiYxgp+irioaWtHwaEgljeGL4zDPw09Xw3ri8D3CMyB5gCbk1j6D1McHfjBqOAOBjOZ6O78CN8BHfasr1i9ODXrLNeb7MKLvJhgd5Oe74nuc4AhXwRGugiNcBUe4Cs6or8kM7SqUYgSjl6v4QmTEh76vb/VxZMzedLUQi5BhnzHy+lGE3HQlEAgEAoFAIBAIHiz/B7FRI7Dg1EjkAAAAAElFTkSuQmCC width="350">
+
+    </div>
+</div>
+
+<div style="margin-top:70px;">
+
+<h1 style="color:#0b4f8a;">
+    Comparativa de Estilos Estructurales
+</h1>
+
+<table style="
+width:100%;
+border-collapse:collapse;
+margin-top:25px;
+background:white;
+">
+
+<thead>
+
+<tr style="
+background:#001a4f;
+color:rgb(4, 4, 4);
+">
+
+<th style="padding:15px;">Estilo</th>
+<th style="padding:15px;">Pilar de Calidad</th>
+<th style="padding:15px;">Caso de Uso Ideal</th>
+<th style="padding:15px;">Dificultad</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td style="padding:15px;">Capas</td>
+<td>Mantenibilidad</td>
+<td>Apps Empresariales / CRUDS</td>
+<td>Baja</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td style="padding:15px;">Microkernel</td>
+<td>Flexibilidad</td>
+<td>IDES, Navegadores, Editores</td>
+<td>Media</td>
+</tr>
+
+<tr>
+<td style="padding:15px;">Pizarra</td>
+<td>Fiabilidad (IA)</td>
+<td>Sistemas de Diagnóstico / IA</td>
+<td>Alta</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<div style="
+background:white;
+padding:30px;
+margin-top:50px;
+border-left:6px solid #0b4f8a;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h2 style="color:#0b4f8a;">
+    ⚖️ Análisis de Trade-offs
+</h2>
+
+<p>
+    Capas: Riesgo de "Sinkhole Pattern" (peticiones que pasan por capas sin hacer nada).
+</p>
+
+<p>
+    Microkernel: El despliegue se vuelve complejo al gestionar versiones de plug-ins.
+</p>
+
+<p>
+    Pizarra: Es difícil de testear debido al comportamiento no determinista de los expertos.
+</p>
+
+<p>
+    Conclusión: Ningún estilo es perfecto; se elige según el "Atributo de Calidad" prioritario.
+</p>
+
+</div>
+
+<div style="
+background:#0b4f8a;
+color:white;
+padding:25px;
+margin-top:60px;
+border-radius:10px;
+">
+
+<h2>
+    💻 Laboratorio Práctico
+</h2>
+
+<p>
+    De la teoría al código: Retos propuestos y resueltos
+</p>
+
+</div>
+
+
+<div style="display:flex;gap:30px;margin-top:30px;">
+
+<div style="
+flex:1;
+background:white;
+padding:25px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4>📌 Propuesta</h4>
+
+<p>
+Diseñe un núcleo en Python que reciba mensajes y permita añadir "Plug-ins" de envío (SMS, Email, WhatsApp) sin modificar el Core.
+</p>
+
+<pre style="
+background:#000000;
+color:#ffffff;
+padding:15px;
+border-radius:8px;
+overflow-x:auto;
+margin-top:15px;
+">
+# Estructura Sugerida
+
+class NotifierCore:
+    def register(self, plugin)
+
+    def send_all(self, msg)
+</pre>
+
+
+<h4>✅ Solución Resuelta</h4>
+
+<p>
+Aplicamos el patrón mediante una lista de objetos que implementan la misma interfaz.
+</p>
+
+<pre style="
+background:#000000;
+color:#ffffff;
+padding:15px;
+border-radius:8px;
+overflow-x:auto;
+margin-top:15px;
+">
+class Core:
+
+    def __init__(self):
+        self.p = []
+
+    def add(self, x):
+        self.p.append(x)
+
+    def notify(self, m):
+        for s in self.p:
+            s.send(m)
+</pre>
+
+</div>
+
+</div>
+
+<div style="
+margin-top:60px;
+background:#0b4f8a;
+color:white;
+padding:30px;
+text-align:center;
+border-radius:10px;
+">
+
+<h2>❓ ¿Preguntas?</h2>
+
+<p>
+Semana 3: El diseño es una serie de compromisos.
+</p>
+
+<p>
+IST Yavirac Tecnología en Desarrollo de Software
+</p>
+
+</div>
+
+<div style="
+background:#0b4f8a;
+color:white;
+padding:25px;
+margin-top:60px;
+border-radius:10px;
+">
+
+<h2>💻 Ejercicios y Casos Prácticos de Clase</h2>
+
+<p>
+Semana 3 · Estilos Arquitectónicos I
+</p>
+
+</div>
+
+<div style="
+background:white;
+padding:30px;
+margin-top:30px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h2 style="color:#0b4f8a;">
+🧩 Arquitectura en Capas — 5 Ejemplos
+</h2>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+<div style="border-left:5px solid #0b4f8a;padding:15px;background:#f8f9fa;">
+<h4>Ejemplo 1 — Sistema Bancario</h4>
+<p>
+Presentación: Aplicación Web<br>
+Lógica de Negocio: Transferencias y consultas<br>
+Datos: Base de Datos Oracle
+</p>
+</div>
+
+<div style="border-left:5px solid #0b4f8a;padding:15px;background:#f8f9fa;">
+<h4>Ejemplo 2 — Sistema Académico</h4>
+<p>
+Presentación: Portal Estudiantil<br>
+Lógica de Negocio: Matrículas y notas<br>
+Datos: PostgreSQL
+</p>
+</div>
+
+<div style="border-left:5px solid #0b4f8a;padding:15px;background:#f8f9fa;">
+<h4>Ejemplo 3 — Tienda Online</h4>
+<p>
+Presentación: Página Web<br>
+Lógica de Negocio: Pedidos y pagos<br>
+Datos: MySQL
+</p>
+</div>
+
+<div style="border-left:5px solid #0b4f8a;padding:15px;background:#f8f9fa;">
+<h4>Ejemplo 4 — Sistema Hospitalario</h4>
+<p>
+Presentación: Panel Médico<br>
+Lógica de Negocio: Historial Clínico<br>
+Datos: SQL Server
+</p>
+</div>
+
+<div style="border-left:5px solid #0b4f8a;padding:15px;background:#f8f9fa;">
+<h4>Ejemplo 5 — Sistema de Biblioteca</h4>
+<p>
+Presentación: Portal Bibliotecario<br>
+Lógica de Negocio: Préstamos<br>
+Datos: PostgreSQL
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div style="
+background:white;
+padding:30px;
+margin-top:30px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h2 style="color:#0b4f8a;">
+🔌 Arquitectura de Microkernel — 4 Ejemplos
+</h2>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+<div style="padding:15px;background:#eef8ff;border-left:5px solid #1abc9c;">
+<h4>Ejemplo 1 — Visual Studio Code</h4>
+<p>
+Core: Editor básico<br>
+Plug-ins: Python, Java, Docker, GitHub
+</p>
+</div>
+
+<div style="padding:15px;background:#eef8ff;border-left:5px solid #1abc9c;">
+<h4>Ejemplo 2 — Google Chrome</h4>
+<p>
+Core: Navegador<br>
+Plug-ins: Traductor, bloqueador de anuncios
+</p>
+</div>
+
+<div style="padding:15px;background:#eef8ff;border-left:5px solid #1abc9c;">
+<h4>Ejemplo 3 — WordPress</h4>
+<p>
+Core: Gestión de contenido<br>
+Plug-ins: SEO, seguridad, formularios
+</p>
+</div>
+
+<div style="padding:15px;background:#eef8ff;border-left:5px solid #1abc9c;">
+<h4>Ejemplo 4 — Moodle</h4>
+<p>
+Core: Plataforma educativa<br>
+Plug-ins: Videollamadas, cuestionarios, reportes
+</p>
+</div>
+
+</div>
+
+</div>
+
+<div style="
+background:white;
+padding:30px;
+margin-top:30px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h2 style="color:#0b4f8a;">
+🧠 Patrón de Pizarra (Blackboard) — 7 Ejemplos
+</h2>
+
+<table style="width:100%;border-collapse:collapse;margin-top:20px;">
+
+<tr style="background:#0b4f8a;color:rgb(0, 0, 0);">
+<th style="padding:12px;">Ejemplo</th>
+<th>Aplicación</th>
+</tr>
+
+<tr>
+<td style="padding:12px;">Reconocimiento de Voz</td>
+<td>Varios expertos analizan audio y construyen una frase.</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td style="padding:12px;">Diagnóstico Médico</td>
+<td>Múltiples especialistas analizan síntomas.</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">Vehículos Autónomos</td>
+<td>Sensores colaboran para tomar decisiones.</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td style="padding:12px;">Detección de Fraudes</td>
+<td>Algoritmos especializados evalúan transacciones.</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">Asistentes Virtuales</td>
+<td>IA procesa voz, intención y contexto.</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td style="padding:12px;">Traducción Automática</td>
+<td>Expertos lingüísticos trabajan sobre la misma entrada.</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">Sistemas Expertos Jurídicos</td>
+<td>Reglas legales colaboran para emitir recomendaciones.</td>
+</tr>
+
+</table>
+
+</div>
+
+<div style="
+background:white;
+padding:30px;
+margin-top:30px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h2 style="color:#0b4f8a;">
+📋 Los 8 Pilares de la ISO 25010
+</h2>
+
+<table style="width:100%;border-collapse:collapse;margin-top:20px;">
+
+<tr style="background:#0b4f8a;color:rgb(0, 0, 0);">
+<th style="padding:12px;">Pilar</th>
+<th>Descripción</th>
+</tr>
+
+<tr>
+<td>1. Adecuación Funcional</td>
+<td>El sistema cumple las funciones requeridas.</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td>2. Eficiencia del Rendimiento</td>
+<td>Uso adecuado de recursos y tiempos de respuesta.</td>
+</tr>
+
+<tr>
+<td>3. Compatibilidad</td>
+<td>Capacidad de coexistir e interactuar con otros sistemas.</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td>4. Usabilidad</td>
+<td>Facilidad de uso para los usuarios.</td>
+</tr>
+
+<tr>
+<td>5. Fiabilidad</td>
+<td>Capacidad de funcionar correctamente durante un tiempo determinado.</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td>6. Seguridad</td>
+<td>Protección de información y accesos.</td>
+</tr>
+
+<tr>
+<td>7. Mantenibilidad</td>
+<td>Facilidad para modificar y corregir el software.</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td>8. Portabilidad</td>
+<td>Facilidad para trasladar el sistema a otros entornos.</td>
+</tr>
+
+</table>
+
+</div>
+
+<div style="
+background:white;
+padding:30px;
+margin-top:30px;
+border-left:6px solid #e74c3c;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h2 style="color:#e74c3c;">
+⚠️ Riesgo de Sinkhole Pattern
+</h2>
+
+<p>
+Ocurre cuando una petición atraviesa múltiples capas de una arquitectura sin que dichas capas agreguen valor real al procesamiento.
+</p>
+
+<p>
+Ejemplo:
+</p>
+
+<p>
+Un usuario solicita consultar una nota.
+La petición pasa por:
+</p>
+
+<p>
+UI → Controlador → Servicio → Repositorio → Base de Datos
+</p>
+
+<p>
+Si las capas intermedias únicamente reenvían la información sin realizar validaciones, reglas de negocio o transformaciones, se genera un Sinkhole Pattern.
+</p>
+
+<p>
+Consecuencias:
+</p>
+
+<ul>
+<li>Mayor complejidad.</li>
+<li>Menor rendimiento.</li>
+<li>Más código que mantener.</li>
+<li>Dificultad para depuración.</li>
+</ul>
+
+</div>
+
+    <!-- ================= SEMANA 4: DISTRIBUIDOS + OBSERVABILIDAD + PATRONES ================= -->
+    <div id="semana4" class="week">
+        <div class="week-header"><h2>🌐 Semana 4 <span>Estilos II: Distribuidos Microservicios, Datos en Red y la Nueva Era de la Observabilidad</span></h2></div>
+        <div class="week-content">
+
+
+<h3>🔄 El Cambio de Paradigma</h3>
+
+<div style="
+background:#f8f9fa;
+padding:25px;
+border-left:5px solid #0b4f8a;
+border-radius:10px;
+margin-top:20px;
+">
+
+<p>
+De sistemas monolíticos donde todo "vive" en un solo proceso, a ecosistemas fragmentados que deben colaborar sobre la red.
+</p>
+
+</div>
+
+
+<h3 style="margin-top:50px;">
+🧩 Anatomía de los Microservicios
+</h3>
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+margin-top:25px;
+">
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4 style="color:#0b4f8a;">
+📦 Descomposición Funcional
+</h4>
+
+<p>
+Cada servicio se enfoca en un único dominio de negocio (Bounded Context). Esto reduce el radio de explosión ante fallos y permite escalado selectivo.
+</p>
+
+</div>
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4 style="color:#0b4f8a;">
+🚀 Despliegue Independiente
+</h4>
+
+<p>
+Equipos autónomos pueden subir a producción el servicio de "Pagos" sin esperar al equipo de "Catálogo", acelerando el Time-to-Market.
+</p>
+
+</div>
+
+</div>
+
+
+<h3 style="margin-top:50px;">
+⚖️ Gestión de Datos: Saga vs 2PC
+</h3>
+
+<table style="
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+">
+
+<tr style="
+background:#0b4f8a;
+color:rgb(0, 0, 0);
+">
+<th style="padding:12px;">Característica</th>
+<th>2-Phase Commit (2PC)</th>
+<th>Patrón SAGA</th>
+</tr>
+
+<tr>
+<td style="padding:12px;">Consistencia</td>
+<td>Fuerte (Atómica)</td>
+<td>Eventual</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td style="padding:12px;">Bloqueo</td>
+<td>Sí (Bloquea recursos)</td>
+<td>No (Optimista)</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">Escalabilidad</td>
+<td>Baja (Cuello de botella)</td>
+<td>Alta (Asíncrona)</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td style="padding:12px;">Fallo</td>
+<td>Rollback automático</td>
+<td>Transacción Compensatoria</td>
+</tr>
+
+</table>
+
+
+<h3 style="margin-top:60px;">
+👁️ El Concepto de Observabilidad
+</h3>
+
+<div style="
+display:flex;
+gap:30px;
+align-items:center;
+margin-top:25px;
+flex-wrap:wrap;
+">
+
+<div style="flex:2;min-width:300px;">
+
+<p>
+No es solo monitoreo. Es la capacidad de entender el estado interno de un sistema distribuido basándose únicamente en sus salidas externas.
+</p>
+
+<p>📍 Detección: ¿Qué está fallando?</p>
+
+<p>📍 Aislamiento: ¿Dónde está el cuello de botella?</p>
+
+<p>📍 Diagnóstico: ¿Por qué ocurrió el error?</p>
+
+</div>
+
+<div style="flex:1;text-align:center;">
+
+<!-- IMAGEN OBSERVABILIDAD -->
+
+<img src=https://www.e-dea.co/hs-fs/hubfs/OBSERVABILITY.png
+style="
+max-width:100%;
+border-radius:10px;
+">
+
+<p style="
+margin-top:10px;
+font-weight:bold;
+color:#0b4f8a;
+">
+LOGS • METRICS • TRACES
+</p>
+
+<p>
+PILLARS OF OBSERVABILITY
+</p>
+
+</div>
+
+</div>
+
+
+<h3 style="margin-top:60px;">
+📊 Los Tres Pilares de Olly
+</h3>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+margin-top:25px;
+">
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4 style="color:#0b4f8a;">📄 Logs</h4>
+
+<p>
+Registros inmutables de eventos discretos. El "cuándo" y el "qué" sucedió en detalle.
+</p>
+
+</div>
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4 style="color:#0b4f8a;">📈 Métricas</h4>
+
+<p>
+Valores agregados sobre el tiempo. Tendencias de salud: CPU, Memoria, Latencia.
+</p>
+
+</div>
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4 style="color:#0b4f8a;">🔍 Traces</h4>
+
+<p>
+El camino de una petición a través de múltiples servicios. Vital para hallar latencia.
+</p>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- ========================= -->
+<!-- ECOSISTEMA TECNOLÓGICO -->
+<!-- ========================= -->
+
+<h3 style="margin-top:60px;">
+🛠️ Ecosistema Tecnológico
+</h3>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+margin-top:25px;
+">
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4 style="color:#0b4f8a;">
+Prometheus
+</h4>
+
+<p>Métricas y Alertas</p>
+
+<img src=data:image/jpeg;base64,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
+style="
+max-width:180px;
+margin-top:15px;
+">
+
+</div>
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4 style="color:#0b4f8a;">
+Kibana / ELK
+</h4>
+
+<p>
+Agregación de Logs
+</p>
+
+<img src=data:image/png;base64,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
+style="
+max-width:180px;
+margin-top:15px;
+">
+
+</div>
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4 style="color:#0b4f8a;">
+Jaeger
+</h4>
+
+<p>
+Distributed Tracing
+</p>
+
+<img src=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxETEhUTEhMVFhUWFhYWFRUYGRcZFhYXFRoXFhgXFxMYHSghGBolGxUYITIhJSkrLi8uFx8zODMtNygtLi0BCgoKDg0OGhAQGjQlHR0tKy0rLSsrLi0tKy0tLS4tKy0vLTE3LS0tLS0tKy0tKy0tLi0tLS0tKy0tLSstLSstLf/AABEIAKgBLAMBIgACEQEDEQH/xAAbAAEAAwEBAQEAAAAAAAAAAAAAAwQFAgEGB//EAEgQAAEDAQQECwUGBQIEBwAAAAEAAhEDBBIhMRMUQVEFFSJTVGFxkZOh0TJSgZLSBiNCseHwYmNyosEzoxZDgsIHJDRzstPi/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAECAwT/xAAtEQEAAQIEBAQGAwEAAAAAAAAAARFRAhIhsSJBkdEEEzFhAyNCcYGhMlLhFP/aAAwDAQACEQMRAD8A/XeHbe+m1raftvLg0ljqnsguMMaReOGAvDaZwUFk4cdDhUpPlryy8xpunkscCQTLCb4bB2grStmjgCrcguDReIEuOQE/i7MV1Z6DKbQ1jWtaBgBgBvSs+iTyp+VWhwqHEjRVhBIlzIBjdjtx7uxdu4Rj/l1NmTZ3+itsfIkQRvBw710szE10lqJjnCrRt159zR1BgTeLYZgYi9OatrzFMVSXqLzFMVUeovMUxQeovMUxQeovMUxQeoub37x9EvfvH0QdIub37x9EvfvH0QdKhZeEr9V9O44XfxHJ39O+MjuOCu3v3j6JPV++5BDa7WKcS17gfdaXRkMQO3yKg4yyilWM/wABEbfxQrt794+iXv3j6IPScFVs9vDiBcqNP8THAZE+1EbPyVm9+8fRe4oOaz7rSYmATG+BMLE+zf2gfaZv2d1FwBN0uDsiBmB1rdXLWAZAD99iLFFDjcYA0q0kTGjdgP3grVO1SGG48XjEFplueLh+EYZ9Y3qfFMUQe6ATjhjhifgBmqA4VbE6Ov2aJ8/l+av4pig5Y8kkQRBzMQcJkQfhjC/PrT/4g1W8KCyBlHQ4tJvjS6SYDbt7MgTEbepfoeKy3fZyxmvrJstA15B0txt+RgHXomY25oJ7bwkKboNOs7CZZTc4dkjIqqzh9pn7i0YEjCk52UTN2YOOWa18UxQZI4fbIGgtOz/kvwBmCREjKFPS4VDn3NFXGMXjTcGdt47FfxTFBwKvKLYdgAZjk4yIDt+GXYpFyXdmOWK9QZPD/B9CtcbWe5s3g26YLg+GlrsMWklog4EkDatG007wjLI9WBBgjdgoOEqdE3RVgEuAYZIdeJbF0jH2g09oB2BW3dW4oM/i6WXTUcDIMtdysBdxd+IkZnCVzxWekVokEC8NmzJSVzasCwUiYxYS6L07KkTER+H4LlxtcAgUgeVLZdBxbdN6MML8jfGO1BaslAMBF5zpJMuM57p2KB/B4kxVqNBJMNcAJduEKJz7bODKERlefn23f35rUQUX8HtN/lvF8gmHDAgh2GHVtnBRDgpvPVpxxv7DjGW/FaaIM3isSDpqs7TfGOM4iOoBDwSz36g6g7DItyjrn4DcI0kQVXWYGm6mXuIc0tkkXhOEgjauzQBp6MkkXbpM4nCJnep0QZ7ODQI++rGIzqHZGYy2KezWVrHOcCSXGTJnaTh1YqyiDkO/eCXv3gukQc3v3gl794LpEHN794Ll8GM8DOBjvg4jqUiIKtqoB4EkiHBwIIzGWahrcHtc4v0lVpOxr4Gz8OW/vK0EQZ7bBDw/S1cJ5F8XDO9vUr4IXqIPLwS8F6iDy8EvBeog8vBLwXqIPLwS8F6iDy8EvBfnPC321tNOrVaDRhlVzAC0l10OifbE4dSg/wCO7Tztn8Or54+q9EeF+JMVZzQ/TbwVZtlaKulvEktLYJkCbvsz7PsiQMDmsbgHhqtVstOs6nfc9zw4skMaG1CwGOU7EDYD1wMVraxUx+5fhuczHskjzhcMWGcMzE8mmD9pPseLVa6Fp01zRXOTdvOGjqaQGjUvDRF3suMG80AYQvq1UZXfeINNwGMOlpbAy2yJ3Qrag+O+0HClnq1n0H2Z9U0YaXCoKcaVocbvKByAyxwwX0HAXCzbTSFVrS3lPaWmCQWmDiMCFg8PfZ2ziu60ufaGvc1z3aO6QG02ta4w5pwiMMZxW59n+D6dCi1tJznNdL7zok6Q3pwAG3cu2Ly8vD66f6kVXqlpY0w57QdxIB7iuddpc4z5m+qr1uDaNRznVKbXGQJIxiAY8yueIrLzLO5cNVWtdpc4z5m+qa7S5xnzN9VV4isvMs7k4isvMs7lOIWtdpc4z5m+qa7S5xnzN9VV4isvMs7k4isvMs7k4ha12lzjPmb6prtLnGfM31VXiKy8yzuTiKy8yzuTiFrXaXOM+Zvqmu0ucZ8zfVVeIrLzLO5OIrLzLO5OIWtdpc4z5m+qa7S5xnzN9VV4isvMs7k4isvMs7k4ha12lzjPmb6prlLnGfMPVVeIrLzLO5cu4KIwo1DSZ7jWtInacU1WKLmuUucZ8w9U1ylzjPmHqqXF1bpDj/0sH+EHB9bn3dzfzupqtIuu65S5xnzD1TXKXOM+Yeqo6pWGb6n/AEupk9zqYTQu21LQPhTd/wDBpj4pxW27lMN9+y9rlLnGfMPVNcpc4z5h6qjoxz9b5W//AFpcbttNQdtxv5sTisUw3Xtcpc4z5h6prlLnGfMPVVmWScrRUPYaf0LrUHc/V/2/oUristMN9+yfXKXOM+Yeqa5S5xnzD1UGoO5+r/t/QmoO56r/ALf0JXFYpF0+uUucZ8w9U1ylzjPmHqpro3JdG5a1YQ65S5xnzD1TXKXOM+Yeqmujcl0bk1VDrlLnGfMPVNcpc4z5h6qa6NyXRuTUQazR99ne1eazR99ne1WLo3JdG5NUQazR9+n3tXdKox3slpjOCD+SkujcgCajy4NwXSIqMfh+rZWQa7Q95Y8U2RL3jktcxskDEuaIJAxC1KLA0NDRdAaAG7gIAGG5ZX2k4Up0mhlWi+q2qHNLQGkEckFrrxAxv5bVrU4gRgIwHVgg8pZu/q/7WqRR083dv/a1SICIiAiIgIiICIiAiIgIiICIiAiIgIiIIqlmY72mNPaAVyLI0ZFwG4OMfATgOoKdFayIDZv4n/MU0LxlUJ7Q0/kAp0SpR887ha1SfuDn7j/Vecb2vmD8j/VfRIvN5XxP7z0h28zB/XdiWfhOqR95oqR2CoHNJG8SclYpcI4i9Ws93bBx83K3aLFSqEF7GuIykAqvV4IpR921tN2x7WiRvj4YfFMvxY51K4J5US8Z0Odp/M31UtC1U3zce10Z3SDHcs3iir0mp3fqoq3BVpEXLQ475Jb+QMp5nxI9cO3cyYJ9MW/ZuovnYtVDluvVRuDzA2Ytu45+Sf8AEFbozv7vpT/pwR/KsT9jycU/x1/L6JFRp22pAmhUB2waZHeXBWLPWc6ZpuZHvXcey6Su0Y4lznDMJkRFplg/afhClS0ekoNqyHkS0uuhpYDEMdE3xuyW3TdIBGRHosf7TcJMohhfTY+SYDu1gIbySL0OJxgcnEiZGy4/vuQVOUx0XnOw2kbT2LvWj7vmu3saTJA815oWbh3laicPNNXOtH3fNNaPu+a90LNw7ymhZuHeVa4U1cVK5IiI6wcVDSL2nNx6iQf8SrOhp7h5poKfujzSuE1ea0fd801o+75r3QU/dHmmgp+6PNK4TV5rR93zUVesXCMW9YdiptBT90eaaCn7o80rhNVejUc3a53USPRTa2fdHeutBT90eaaCn7o80rhNXOtn3R3prh3DvXWgp+6PNNDT3DzSuE1V7RWLoxLf6XQlGuW5ku7SPRWNCzcPNNCzcO8pXCauNd6h3r3Xeod4XWhZuHeU0LNw7ylcJq413qHeoLRVLo5RbGxrgAcs8OrzKtaFm4eaaFm4eaVwmqCjaSJk3u0jDuCk13qHeu9CzcO8poWbh3lK4DVxrvUO9Ne6h3rvQs3DvKaFm4d5SuA1VK9a8ZvFuGx2HbEKSjayBjyuskf4Cn0LNw7ymhZuHeUrgsao9e6h3/omvdXn+ik0LNw7ymhZuHeUrgsao9f6vP8ARV6lUl03njqBwHwhXNCzcO8poWbh3lWuCxxIKdsgQZPWc/ILrXur8/RS6Fm4d5TQs3DvKVwWKYkWv9X5+ia/1fn6KXQs3DvKaFm4d5SuCxxKrX3n4OeJ2A4dxC0WNgQTPWdqhbTYDMDvKnBWJpyWK82Tw/wrSoXNIGOLjMOLRDGxfeL2ZF4ckYmVqEyMMZEjyVTha0VmBhpMDrzw0zOF7AOw2A5nYFcd/gqKzBwSZwrVQNwdh25Z/wCcV0zgoiZq1SDOBfvnaBO3yC5NkrzybRcku5N1rgeW50gnGbrgIyEIyw2qcbVIvAxomglsyWzPwnd14oOqXBZEfe1TBBxdgQNhEZK7oyoX0KskirAnIsBgTvld0aNQEF1S9nIugAz8UHejKaMqZEFatZy4RJE7QYO/NQU+DoMh9TOYLpB25RkrFup1HNim8MdPtFt7DdEqhqds6S3wR9SzM05LERdo6Mpoys7U7Z0lvgj6k1O2dJb4I+pTNNtlyxfdo6Mpoys7U7Z0lvgj6k1O2dJb4I+pM022MsX3aOjK5qUCREx1jP4Khqds6S3wR9SanbOkt8EfUmabbGWL7pW8FwI0lTMH28cLu2P4fM71YoWUtEXnOxnlGT2TuVLU7Z0lvgj6k1O2dJb4I+pM022MsX3aOjKaMrO1O2dJb4I+pNTtnSW+CPqTNNtjLF92joymjKztTtnSm+CPqTU7Z0pvgj6kzTbYyxfderWcuBEkThIMHHDA7Cq7eDI/HUznF3YMMMBhkodTtnSm+CPqTU7Z0pvgj6kzTbYyxfddoWUtEXnO/qMnvUmjKztTtnSm+CPqTU7Z0pvgj6kzTbYyxfdo6Mpoys7U7Z0pvgj6k1O2dKb4I+pM022MsX3aOjK4rWa8CJidoMH4FUdTtnSm+CPqTU7Z0pvgj6kzTbYyxfdMeDMIv1M5m+ZPadymoWUtEXnO/qMnvVPU7Z0pvgj6k1O2dKb4I+pM022MsX3aOjKaMrO1O2dJb4I+pNTtnSm+CPqTNNtjLF92joys02akMDWcCJBmpuhxnrF3umV7qds6U3wR9SjPBdpz09POf9Bue/PPFM022MsX3e1GNYxxZVLiGxDnB2WGR28k+a0eDnk0mE7R+8FlVOD6jKbzUfTfyeTdpNYQTtkHdI+K1OC/9Fn9IWomqSrcNcI1KNwspPqSSXhjS4hgziML0kQDsDty0Qcuz0WP9obXaGFmiBgnEht6cRgcDGGW+erHVoOcWtLhDi0Fw3HCRPaqiC32JtT2iQNsEg7CIM4ZbFn6hZvaNeoJ31nD2ohsE4bOtbT2giCsq22eyU40lFjvZAOivukh2cNJyBx60NXdns9nDbgqXpO2pecS67gTOOQUrrNRxxAkwYIG04RlmT5bgqVjr2F1QaKky+1pe0ikGkDCYcWiJnZmrTatndJ0bcBOLWzn/wDqfjO0SFmytptwa4Y9YkkADZ1AKys6lXoSC2mA6MDdaCJjCdmf+FfpPkAwRIBg5470FbhKi17Ye9zBIN5rrh7LyzOLqHSqvjrV4Qo0nNiq1rmzMOEidmCzeL7BzNLw/wBFmfK+qdWZ8/6I0/PZxxdQ6VV8dOLqHSqvjrvi+wczS8P9E4vsHM0vD/RT5FyvirR++zji6h0qr46cXUOlVfHXfF9g5ml4f6JxfYOZpeH+ifIuV8VaP32ccXUOlVfHTi6h0qr4674vsHM0vD/ROL7BzNLw/wBE+Rcr4q0fvs44uodKq+OnF1DpVXx13xfYOZpeH+icX2DmaXh/onyLlfFWj99nHF1DpVXx1YoWKkGuArvcCRJNW8RE4Bxy/RRcX2DmaXh/opW0rIxjoYxrJF4BsSYIEgDHCUjyvpnUjz/rjT89kpsdOR98+ROGkja47O1w+HUr1FkNAkujaTJ71mmpZIybBwiDGBf+HtDzl17VoWVzC0XIu4xGWePmttJUREBERAREQEREBERAREQEREFThb/Rf2L3gv8A0Wf0hdcIUy6m5ozISwUy2m1pzAhBl/aepbhodTa0y8aSYylsAycGEXgSAXCWxtW2qXCWl5OivbZu6Pqj/U+OSuDZ2eiCrbrRUbFynfOPJkCcsnHKATnuVbX68n/yj9036WO78WWJWnUmMM1mXbbjDqMQLocHzljeIO/cpzVPRtdYtk0HNN4i6XMkNw5RIMZ7Opdm0VMYpH4ubj2QUivDcac43sHRnhdE7kivvYMdkxHXOfkqgbTU5k/M2Pgms1OZdl7zO7P94Lwivvp/3Y9vUvTp9mj/ALggnpPJGII6j+ikUVEPAhxBO/LyUqAiIgIiICIiAiIgKvba7mNltN1QzF1sA9vKIVhQ2rSR93dvT+KYj4bVJ9Fj1Z/GtbolXvp/UnGtbolXvp/UpZtf8j+9Jtf8j+9cqz79Idske3VFxrW6JV76f1JxrW6JV76f1KWbX/I/vSbX/I/vSs+/SDJHt1Rca1uiVe+n9Sca1uiVe+n9Slm1/wAj+9Jtf8j+9Kz79IMke3VFxrW6JV76f1JxrW6JV76f1KWbX/I/vSbX/I/vSs+/SDJHt1e2e31HBxdQeyLsBxab0zMXZy/ypXWt4j7pxmcsxnGcDZv2rlhtEG9or0iIvRG2Z+CE2jYKXxLt7o2brvmumH0csUUlaovvCSC3PA5rtcUr0cqJ2xl1Z9S7WmRERAREQcVsilHIJWyKUcgg7Xm1erzag9VC1WYvebtV1Mwz2bs4GpmHAiDPkr6yOF6Vmc4aw4NDTScCXXW3mmpdxnH8WCLFK6+jtnBjw27rVbEyCbhO0wJbl1dS5PBNWI1uv14Up+BDMMMP1VM0+DXE1C5ntGXaRzYcc8Lwgkj/ACuarODHEvL6ZMkmKjsSf4Q7EzlhMjDFEbNazySdK9s5iRAmBhOWS5FlIwFZ84bWk59YKrUrNZaV9owJLbwLnucSMokk7di6p07LhBbiYHKdM4DaZnJBoU2EYST259+1SKKhZ2swaIkyc8/ipUBERAREQEREBERAUFsoue2G1CwzN4AE9mIU6KxNBSo2SoBBrOcb0yQJiIuw2MJxRlkqAzpnZzBa2OzKVJbbDTqgB4JAMiCR+RVVvBNnphzougtcHEvdF055nDLNXSdef2Rpostlmszg1wIIMhpDzGZBxB3yrdmtFLBrXg4YC9JIz24lZVZREQEREBERAREQEREBERBxWyKUcglbIpRyCDtebV6vNqD1Z9stLWOM03vwp+w0vOJqRLRsBGfWtBUrVVrBx0bA/BmBdczL5h0GT7OHWgq0uEmXCdWrDEC7oTO2DGRHqouNaUTqtfqGru9OTjvhWadotd0k0ad6cBpIEY7bpxGC5Nqtkf8Ap2T/AO6DHbyR2oLFe0NBcDSe7rDJBy2/vLqXrLUMPuniSAORl1k7Bniva1SsCbrGkbDPZs27dy9bUrYSxuYk3shtMQgsr1eL1AREQEREBERAREQEREBeOaCIIkbQvUQV3MYJFwckT7IjGcB14eYVVtrpA4UnCIMinhiAdg61attSo1s02B7pyLg3DfJXJrVeb2D8Qz5OHm7H+HrT3FlpkTvXqr2arUJ5dO7hM3g7HDD8+5WEBERAREQEREBERAREQcVsilHIJWyKUcgg7Xm1EQeqlaqNYuOjqBmDM23wYL5F28IzGPUiIIadktQaQbS0umQ7RDLHCL8HZ3LjU7ZEa1TnadB+X3mGG+ce5EQXKtCqSbtUNByF0EjLbPb3o2jVw+9BxE8jEjaJnBEQWV6iICIiAiIgIiICIiAiIgKG0NeYuOAxMyJnAgecH4L1EEdFlYEXnscMZhpB2xtPV3KWm10uvEEE8kARAgYEzjjPevEQSoiICIiAiIgIiICIiAiIgjtB5JwnqGZ6sUoeyMI6tyIg/9k=
+max-width:180px;
+margin-top:15px;
+">
+
+</div>
+
+</div>
+
+
+
+<!-- ========================= -->
+<!-- EVENT DRIVEN -->
+<!-- ========================= -->
+
+<h3 style="margin-top:60px;">
+📡 Event Driven Architecture
+</h3>
+
+<div style="
+background:white;
+padding:30px;
+border-radius:15px;
+margin-top:20px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<p>Cuando los servicios crecen exponencialmente, la comunicación se vuelve el problema principal.
+Service Mesh emerge como solución para gestionar el tráfico.</p>
+
+<!-- IMAGEN EVENT DRIVEN -->
+
+<img src=data:image/jpeg;base64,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
+style="
+display:block;
+margin:20px auto;
+width:90%;
+max-width:700px;
+">
+</div>
+
+
+<!-- ========================= -->
+<!-- OBJETIVOS DE RENDIMIENTO -->
+<!-- ========================= -->
+
+<h3 style="margin-top:60px;">
+🎯 Objetivos de Rendimiento
+</h3>
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+margin-top:25px;
+">
+
+<div style="
+background:white;
+padding:30px;
+text-align:center;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h1 style="
+font-size:55px;
+color:#0b4f8a;
+margin:0;
+">
+99.9%
+</h1>
+
+<p>
+Disponibilidad (SLA)
+</p>
+
+</div>
+
+<div style="
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4 style="color:#0b4f8a;">
+⚡ Latencia P99
+</h4>
+
+<p>
+En sistemas distribuidos, no medimos el promedio. El percentil 99 asegura que incluso el usuario más lento tenga una respuesta sub-200ms.
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- ========================= -->
+<!-- CHECKLIST -->
+<!-- ========================= -->
+
+<h3 style="margin-top:60px;">
+✅ Checklist de Datos Distribuidos
+</h3>
+
+<div style="
+background:white;
+padding:30px;
+border-radius:15px;
+margin-top:20px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<p>
+✔ Database-per-service: Nunca compartas una base de datos entre microservicios; genera acoplamiento oculto.
+</p>
+
+<hr>
+
+<p>
+✔ API Composition: Une datos de múltiples servicios en la capa de Gateway para el frontend.
+</p>
+
+<hr>
+
+<p>
+✔ CQRS: Separa la lógica de escritura (comandos) de la lógica de lectura (consultas) para optimizar carga.
+</p>
+
+<hr>
+
+<p>
+✔ Idempotencia: Asegura que procesar el mismo mensaje dos veces no altere el estado final.
+</p>
+
+</div>
+
+
+
+<!-- ========================= -->
+<!-- LABORATORIO -->
+<!-- ========================= -->
+
+<h3 style="margin-top:60px;">
+🧪 Laboratorio: Python + Prometheus
+</h3>
+
+<div style="
+background:white;
+padding:30px;
+border-radius:15px;
+margin-top:20px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4 style="color:#0b4f8a;">
+🎯 Reto de Instrumentación
+</h4>
+
+<p>
+Usaremos <code>prometheus_client</code> para exponer métricas de nuestra API de Pagos. El objetivo es medir la duración de la validación del banco.
+</p>
+
+</div>
+
+
+
+<!-- ========================= -->
+<!-- COUNTER VS HISTOGRAM -->
+<!-- ========================= -->
+
+<h3 style="margin-top:60px;">
+📊 Concepto: Counter vs Histogram
+</h3>
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+margin-top:25px;
+">
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4 style="color:#0b4f8a;">
+Counter
+</h4>
+
+<p>
+El contador registra el número total de pagos.
+</p>
+
+</div>
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4 style="color:#0b4f8a;">
+Histogram
+</h4>
+
+<p>
+El histograma registra cuánto tiempo toma cada uno para hallar la latencia media.
+</p>
+
+</div>
+
+</div>
+
+
+
+<!-- ========================= -->
+<!-- CIERRE -->
+<!-- ========================= -->
+
+<h3 style="margin-top:60px;">
+❓ ¿Dudas o Comentarios?
+</h3>
+
+<div style="
+background:#0b4f8a;
+color:white;
+padding:30px;
+border-radius:15px;
+margin-top:20px;
+text-align:center;
+">
+
+<p style="
+font-size:20px;
+margin:0;
+">
+La distribución añade complejidad, la observabilidad nos devuelve el control.
+</p>
+
+</div>
+
+<div style="
+background:#0b4f8a;
+color:white;
+padding:25px;
+border-radius:10px;
+margin-top:60px;
+">
+
+<h2>💻 Ejercicios y Casos Prácticos de Clase</h2>
+
+<p>
+Semana 4 · Microservicios y Observabilidad
+</p>
+
+</div>
+
+<h3 style="margin-top:50px;">
+🏢 3 Ejemplos Monolíticos
+</h3>
+
+<table style="width:100%;border-collapse:collapse;margin-top:20px;">
+
+<tr style="background:#0b4f8a;color:rgb(0, 0, 0);">
+<th style="padding:12px;">Ejemplo</th>
+<th>Descripción</th>
+</tr>
+
+<tr>
+<td style="padding:12px;">Sistema Académico Tradicional</td>
+<td>Matrículas, notas y reportes ejecutándose en una sola aplicación.</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td style="padding:12px;">ERP Empresarial</td>
+<td>Compras, ventas, inventario y recursos humanos dentro del mismo sistema.</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">Tienda Online Pequeña</td>
+<td>Catálogo, pagos y usuarios desplegados como una única aplicación.</td>
+</tr>
+
+</table>
+
+<h3 style="margin-top:50px;">
+🧩 3 Ejemplos Fragmentados
+</h3>
+
+<table style="width:100%;border-collapse:collapse;margin-top:20px;">
+
+<tr style="background:#0b4f8a;color:rgb(0, 0, 0);">
+<th style="padding:12px;">Ejemplo</th>
+<th>Descripción</th>
+</tr>
+
+<tr>
+<td style="padding:12px;">Netflix</td>
+<td>Servicios independientes para reproducción, usuarios, recomendaciones y facturación.</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td style="padding:12px;">Amazon</td>
+<td>Catálogo, pagos, inventario y envíos funcionan como servicios separados.</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">Uber</td>
+<td>Viajes, mapas, pagos y notificaciones trabajan como microservicios.</td>
+</tr>
+
+</table>
+
+<h3 style="margin-top:50px;">
+⚖️ Gestión de Datos: SAGA vs 2PC
+</h3>
+
+<table style="width:100%;border-collapse:collapse;margin-top:20px;">
+
+<tr style="background:#0b4f8a;color:rgb(0, 0, 0);">
+<th style="padding:12px;">Característica</th>
+<th>2PC</th>
+<th>SAGA</th>
+</tr>
+
+<tr>
+<td style="padding:12px;">Consistencia</td>
+<td>Fuerte</td>
+<td>Eventual</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td style="padding:12px;">Bloqueo</td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">Escalabilidad</td>
+<td>Baja</td>
+<td>Alta</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td style="padding:12px;">Recuperación</td>
+<td>Rollback</td>
+<td>Compensación</td>
+</tr>
+
+</table>
+
+<h3 style="margin-top:50px;">
+🔄 Consistencia
+</h3>
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-top:20px;
+">
+
+<div style="
+background:#e8f4ff;
+padding:20px;
+border-radius:10px;
+">
+
+<h4>Consistencia Fuerte</h4>
+
+<p>
+Todos los usuarios ven exactamente el mismo dato al mismo tiempo.
+</p>
+
+</div>
+
+<div style="
+background:#f8f9fa;
+padding:20px;
+border-radius:10px;
+">
+
+<h4>Consistencia Eventual</h4>
+
+<p>
+Los datos tardan un tiempo en sincronizarse entre servicios.
+</p>
+
+</div>
+
+</div>
+
+<h3 style="margin-top:50px;">
+📊 Logs, Metrics y Traces
+</h3>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-top:20px;
+">
+
+<div style="
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4>📄 Logs</h4>
+
+<p>
+Registran eventos detallados que ocurren dentro del sistema.
+</p>
+
+</div>
+
+<div style="
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4>📈 Metrics</h4>
+
+<p>
+Miden el rendimiento y el estado del sistema.
+</p>
+
+</div>
+
+<div style="
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+">
+
+<h4>🔍 Traces</h4>
+
+<p>
+Siguen el recorrido de una petición entre servicios.
+</p>
+
+</div>
+
+</div>
+
+<h3 style="margin-top:50px;">
+🛠️ Ecosistema Tecnológico
+</h3>
+
+<table style="width:100%;border-collapse:collapse;margin-top:20px;">
+
+<tr style="background:#0b4f8a;color:rgb(0, 0, 0);">
+<th style="padding:12px;">Herramienta</th>
+<th>Función</th>
+</tr>
+
+<tr>
+<td style="padding:12px;">Prometheus</td>
+<td>Métricas y Alertas</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td style="padding:12px;">Kibana / ELK</td>
+<td>Agregación y visualización de logs</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">Jaeger</td>
+<td>Distributed Tracing</td>
+</tr>
+
+</table>
+
+<h3 style="margin-top:50px;">
+🕸️ Service Mesh
+</h3>
+
+<div style="
+background:#f8f9fa;
+padding:25px;
+border-left:5px solid #0b4f8a;
+border-radius:10px;
+">
+
+<p>
+Infraestructura dedicada a gestionar la comunicación entre microservicios.
+</p>
+
+<p>
+Permite controlar tráfico, seguridad, monitoreo y balanceo de carga.
+</p>
+
+</div>
+
+<h3 style="margin-top:50px;">
+✅ Patrones de Datos Distribuidos
+</h3>
+
+<table style="width:100%;border-collapse:collapse;margin-top:20px;">
+
+<tr style="background:#0b4f8a;color:rgb(0, 0, 0);">
+<th style="padding:12px;">Patrón</th>
+<th>Descripción</th>
+</tr>
+
+<tr>
+<td style="padding:12px;">Database-per-Service</td>
+<td>Cada microservicio administra su propia base de datos.</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td style="padding:12px;">API Composition</td>
+<td>Combina información de varios servicios para el frontend.</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">CQRS</td>
+<td>Separa operaciones de lectura y escritura.</td>
+</tr>
+
+<tr style="background:#f8f9fa;">
+<td style="padding:12px;">Idempotencia</td>
+<td>Ejecutar la misma petición varias veces produce el mismo resultado.</td>
+</tr>
+
+</table>
+
+<!-- ====================================== -->
+<!-- SEMANA 5 -->
+<!-- ====================================== -->
+
+
+<div id="semana5" class="week">
+        <div class="week-header"><h2>📌 Semana 5 <span>ESTILOS III: Reactivos y Evolutivos: Eventos, CQRS y Adaptabilidad</span></h2></div>
+        <div class="week-content">
+
+<!-- ====================================== -->
+<!-- EDA -->
+<!-- ====================================== -->
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+margin-top:30px;
+">
+
+<h3>📡 Arquitectura Orientada a Eventos (EDA)</h3>
+
+<p>Sistemas que reaccionan a cambios de estado en tiempo real</p>
+
+</div>
+
+<!-- ====================================== -->
+<!-- COMPONENTES CLAVE DE EDA -->
+<!-- ====================================== -->
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+margin-top:30px;
+">
+
+<h3>🧩 Componentes Clave de EDA</h3>
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+align-items:center;
+">
+
+<div>
+
+<h4>El Modelo Pub/Sub</h4>
+
+<p>
+En lugar de peticiones directas, los sistemas emiten eventos que notifican cambios significativos.
+</p>
+
+<br>
+
+<p>Productores: Generan el evento.</p>
+
+<p>Canales: Brokers como Kafka o RabbitMQ.</p>
+
+<p>Consumidores: Reaccionan al evento.</p>
+
+</div>
+
+<div style="text-align:center;">
+
+<img src=https://i0.wp.com/gravitar.biz/wp-content/uploads/2024/02/8-1.png?resize=752%2C387&ssl=1
+style="
+width:90%;
+max-width:550px;
+display:block;
+margin:auto;
+">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- BENEFICIOS -->
+<!-- ====================================== -->
+
+<h3>Beneficios y Desafíos</h3>
+
+<div style="
+margin-top:30px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+">
+
+<div style="
+background:#e8f5e9;
+padding:25px;
+border-radius:15px;
+">
+
+<h3>✅ Ventajas</h3>
+
+<p>
+Máximo desacoplamiento. Los servicios no necesitan conocerse entre sí. Permite una escalabilidad masiva y procesamiento asíncrono.
+</p>
+
+</div>
+
+<div style="
+background:#ffebee;
+padding:25px;
+border-radius:15px;
+">
+
+<h3>⚠️ Retos</h3>
+
+<p>
+La trazabilidad se vuelve compleja. La transaccionalidad distribuida requiere patrones como Saga para mantener la consistencia.
+</p>
+
+</div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- CQRS -->
+<!-- ====================================== -->
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+margin-top:40px;
+">
+
+<h3>🧠 Patrón CQRS</h3>
+
+<p><strong>Command Query Responsibility Segregation</strong></p>
+
+</div>
+
+<!-- ====================================== -->
+<!-- SEPARACIÓN -->
+<!-- ====================================== -->
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+margin-top:30px;
+">
+
+<h3>🔀 Separación de Responsabilidades</h3>
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+align-items:center;
+">
+
+<div>
+
+<h4>Escribir vs Leer</h4>
+
+<p>
+CQRS propone usar modelos distintos para actualizar información y para consultarla.
+</p>
+
+<p>
+Commands: Tareas específicas de negocio que alteran el estado (Ej: "Reservar Habitación").
+</p>
+
+<p>
+Queries: Consultas optimizadas que devuelven DTOs sin lógica de dominio.
+</p>
+
+
+
+</div>
+
+<div style="text-align:center;">
+
+<img src=https://miro.medium.com/1*sDOCS6W0SxsNRS5KlQoYgQ.png
+style="
+width:90%;
+max-width:550px;
+display:block;
+margin:auto;
+">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- POR QUE IMPLEMENTAR -->
+<!-- ====================================== -->
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+margin-top:30px;
+">
+
+<h3>🚀 ¿Por qué implementar CQRS?</h3>
+
+<table style="
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+">
+
+<tr style="background:#0b4f8a;color:rgb(0, 0, 0);">
+<th style="padding:15px;">Escalado Independiente</th>
+<th>Esquemas Optimizados</th>
+<th>Seguridad</th>
+</tr>
+
+<tr>
+
+<td style="padding:15px;">
+Las lecturas suelen ser 100x más frecuentes que las escrituras.
+</td>
+
+<td>
+Modelos de lectura desnormalizados para máxima velocidad.
+</td>
+
+<td>
+Control estricto sobre quién puede ejecutar cambios de estado.
+</td>
+
+</tr>
+
+</table>
+
+</div>
+
+<!-- ====================================== -->
+<!-- ARQUITECTURA EVOLUTIVA -->
+<!-- ====================================== -->
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+margin-top:40px;
+">
+
+<h3>🌱 Arquitectura Evolutiva</h3>
+
+<p>Sistemas diseñados para el cambio constante</p>
+
+</div>
+
+<!-- ====================================== -->
+<!-- CRECIMIENTO -->
+<!-- ====================================== -->
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+margin-top:30px;
+">
+
+<h3>📈 Crecimiento Incremental</h3>
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+align-items:center;
+">
+
+<div>
+
+<h4>Sobrevivir al Futuro</h4>
+
+<p>
+El software no es estático. Una arquitectura evolutiva soporta cambios guiados e incrementales a través de múltiples dimensiones.
+</p>
+
+<p>
+Se enfoca en la "Evolutividad" como una característica arquitectónica de primer nivel, evitando la rigidez del diseño inicial.
+</p>
+
+<br>
+
+</div>
+
+<div style="text-align:center;">
+
+<img src=https://blog.comparasoftware.com/wp-content/uploads/2021/06/fases-del-mod-incremental.png
+style="
+width:90%;
+max-width:550px;
+display:block;
+margin:auto;
+">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- FITNESS FUNCTIONS -->
+<!-- ====================================== -->
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+margin-top:40px;
+">
+
+<h3>🏋️ Fitness Functions</h3>
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+align-items:center;
+margin-top:20px;
+">
+
+<div>
+
+<h4>Los Guardianes del Diseño</h4>
+
+<p>
+Métricas objetivas que evalúan qué tan cerca está la arquitectura de sus objetivos.
+</p>
+
+<p>Performance</p>
+<p>Security</p>
+<p>f(a) → [0,1]</p>
+<p>Requirements</p>
+
+<p>
+Se integran en el pipeline de CI/CD para detectar desviaciones en rendimiento, seguridad o deuda técnica automáticamente.
+</p>
+
+</div>
+
+<div style="text-align:center;">
+
+<img src=https://miro.medium.com/v2/resize:fit:1400/1*XV16fldoToeRA_E43ZscEw.png
+style="
+width:90%;
+max-width:550px;
+display:block;
+margin:auto;
+">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- LABORATORIO -->
+<!-- ====================================== -->
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+margin-top:40px;
+">
+
+<h3>🧪 Laboratorio: Event-Bus en Python</h3>
+
+<h4>Concepto Práctico</h4>
+
+<p>
+Simularemos un sistema donde una orden de compra dispara eventos a Inventario y Notificaciones sin llamadas directas.
+</p>
+
+</div>
+
+<!-- ====================================== -->
+<!-- RETO -->
+<!-- ====================================== -->
+
+<div style="
+background:#1e1e1e;
+color:rgb(255, 255, 255);
+padding:25px;
+border-radius:15px;
+margin-top:25px;
+">
+
+<h3>💻 Reto de Código</h3>
+
+<p>
+Implementar una clase EventBus que permita registrar Subscribers y emitir mensajes asíncronos.
+</p>
+
+<pre>
+bus.publish("orden_creada", data)
+</pre>
+
+</div>
+
+<!-- ====================================== -->
+<!-- CIERRE -->
+<!-- ====================================== -->
+
+<h3 style="margin-top:60px;">
+❓ ¿Dudas o Comentarios?
+</h3>
+
+<div style="
+background:#0b4f8a;
+color:white;
+padding:30px;
+border-radius:15px;
+margin-top:20px;
+text-align:center;
+">
+
+<p style="
+font-size:20px;
+margin:0;
+">
+La arquitectura perfecta no existe, solo la que mejor evoluciona.
+</p>
+
+</div>
+
+<!-- ====================================== -->
+<!-- EJEMPLOS Y EJERCICIOS SEMANA 5 -->
+<!-- ====================================== -->
+
+<div style="
+background:#0b4f8a;
+color:white;
+padding:25px;
+border-radius:10px;
+margin-top:60px;
+">
+
+<h2>💻 Ejercicios y Casos Prácticos de Clase</h2>
+
+<p>
+Semana 5 · Arquitectura de Software
+</p>
+
+</div>
+
+<!-- ====================================== -->
+<!-- EJEMPLO 1 -->
+<!-- ====================================== -->
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+margin-top:25px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+border-left:8px solid #4CAF50;
+">
+
+<h3>📡 Un ejemplo real de una arquitectura orientada a eventos</h3>
+
+<p><strong>Caso:</strong> Amazon.</p>
+
+<p>
+Cuando un cliente realiza una compra:
+</p>
+
+<ul>
+<li>Se genera el evento <strong>Pedido Creado</strong>.</li>
+<li>Inventario recibe el evento y descuenta stock.</li>
+<li>Pagos recibe el evento y procesa el cobro.</li>
+<li>Notificaciones recibe el evento y envía un correo.</li>
+<li>Facturación recibe el evento y genera la factura.</li>
+</ul>
+
+<p>
+Ningún servicio necesita llamar directamente a otro.
+Todos reaccionan al mismo evento.
+</p>
+
+</div>
+
+<!-- ====================================== -->
+<!-- EJEMPLO 2 -->
+<!-- ====================================== -->
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+margin-top:25px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+border-left:8px solid #2196F3;
+">
+
+<h3>🧠 Patrón CQRS: un ejemplo</h3>
+
+<table style="width:100%;border-collapse:collapse;">
+
+<tr style="background:#0b4f8a;color:rgb(0, 0, 0);">
+<th style="padding:12px;">Comando</th>
+<th>Consulta</th>
+</tr>
+
+<tr>
+<td style="padding:12px;">
+Reservar Habitación
+</td>
+<td>
+Consultar Habitaciones Disponibles
+</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">
+Registrar Cliente
+</td>
+<td>
+Buscar Cliente
+</td>
+</tr>
+
+<tr>
+<td style="padding:12px;">
+Crear Pedido
+</td>
+<td>
+Consultar Estado del Pedido
+</td>
+</tr>
+
+</table>
+
+<p style="margin-top:15px;">
+CQRS separa las operaciones de escritura de las operaciones de lectura.
+</p>
+
+</div>
+
+<!-- ====================================== -->
+<!-- EJEMPLO 3 -->
+<!-- ====================================== -->
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+margin-top:25px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+border-left:8px solid #FF9800;
+">
+
+<h3>🌱 Arquitectura evolutiva</h3>
+
+<p><strong>Caso:</strong> Netflix.</p>
+
+<p>
+Netflix inició con una arquitectura más simple.
+</p>
+
+<p>
+Conforme aumentaron los usuarios, fueron incorporando:
+</p>
+
+<ul>
+<li>Microservicios.</li>
+<li>Balanceadores.</li>
+<li>CDN.</li>
+<li>Observabilidad.</li>
+<li>Automatización CI/CD.</li>
+</ul>
+
+<p>
+La arquitectura evolucionó gradualmente sin rehacer todo el sistema.
+</p>
+
+</div>
+
+<!-- ====================================== -->
+<!-- EJEMPLO 4 -->
+<!-- ====================================== -->
+
+<div style="
+background:white;
+padding:25px;
+border-radius:15px;
+margin-top:25px;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+border-left:8px solid #9C27B0;
+">
+
+<h3>💡 Un ejemplo</h3>
+
+<p>
+Sistema de pedidos para un restaurante.
+</p>
+
+<ul>
+<li>Mesero registra pedido.</li>
+<li>Se genera un evento.</li>
+<li>Cocina recibe el evento.</li>
+<li>Caja recibe el evento.</li>
+<li>Pantalla de seguimiento recibe el evento.</li>
+</ul>
+
+<p>
+Cada módulo trabaja de forma independiente.
+</p>
+
+</div>
+
+<!-- ====================================== -->
+<!-- LABORATORIO -->
+<!-- ====================================== -->
+
+<div style="
+background:#1e1e1e;
+color:white;
+padding:25px;
+border-radius:15px;
+margin-top:25px;
+">
+
+<h3>💻 Laboratorio: Event-Bus en Python</h3>
+
+<pre>
+class EventBus:
+
+    def __init__(self):
+        self.subscribers = {}
+
+    def subscribe(self, event, callback):
+        self.subscribers.setdefault(event, []).append(callback)
+
+    def publish(self, event, data):
+        for callback in self.subscribers.get(event, []):
+            callback(data)
+</pre>
+
+</div>
+
+<!-- ====================================== -->
+<!-- EJERCICIO -->
+<!-- ====================================== -->
+
+<div style="
+background:#fff8e1;
+padding:25px;
+border-radius:15px;
+margin-top:25px;
+border-left:8px solid #FFC107;
+">
+
+<h3>✍️ Un ejercicio</h3>
+
+<p>
+Diseñar un sistema de compras utilizando EventBus.
+</p>
+
+<h4>Requisitos:</h4>
+
+<ul>
+<li>Generar un evento llamado compra_realizada.</li>
+<li>Inventario debe reaccionar al evento.</li>
+<li>Facturación debe reaccionar al evento.</li>
+<li>Notificaciones debe reaccionar al evento.</li>
+<li>Todos los módulos deben funcionar sin llamadas directas.</li>
+</ul>
+
+<h4>Resultado esperado:</h4>
+
+<p>
+Aplicar el modelo Publish / Subscribe visto en clase.
+</p>
+
+</div>
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Semana 6 - Patrones de Diseño I</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#f4f7fb;
+color:#333;
+line-height:1.8;
+}
+
+header{
+background:linear-gradient(135deg,#2563eb,#0f172a);
+color:white;
+padding:70px 20px;
+text-align:center;
+}
+
+header h1{
+font-size:42px;
+margin-bottom:10px;
+}
+
+header h2{
+font-weight:300;
+}
+
+nav{
+position:sticky;
+top:0;
+z-index:999;
+background:#0f172a;
+padding:15px;
+box-shadow:0 2px 10px rgba(0,0,0,.2);
+}
+
+nav ul{
+display:flex;
+justify-content:center;
+gap:18px;
+flex-wrap:wrap;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+padding:10px 18px;
+border-radius:8px;
+transition:.3s;
+font-size:15px;
+}
+
+nav a:hover{
+background:#2563eb;
+}
+
+.container{
+width:92%;
+max-width:1200px;
+margin:auto;
+padding:40px 0;
+}
+
+section{
+background:white;
+margin-bottom:35px;
+padding:35px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+section h2{
+color:#1d4ed8;
+margin-bottom:20px;
+border-left:6px solid #2563eb;
+padding-left:15px;
+}
+
+section h3{
+margin-top:20px;
+color:#0f172a;
+}
+
+.card-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-top:25px;
+}
+
+.card{
+background:#eef4ff;
+padding:20px;
+border-radius:12px;
+border-left:6px solid #2563eb;
+}
+
+.card h4{
+margin-bottom:10px;
+color:#1d4ed8;
+}
+
+pre{
+background:#0f172a;
+color:#4ade80;
+padding:20px;
+border-radius:10px;
+overflow:auto;
+margin-top:15px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+table th{
+background:#2563eb;
+color:white;
+padding:14px;
+}
+
+table td{
+padding:14px;
+border:1px solid #ddd;
+}
+
+table tr:nth-child(even){
+background:#f6f8fb;
+}
+
+blockquote{
+background:#eef4ff;
+padding:20px;
+border-left:6px solid #2563eb;
+font-style:italic;
+margin-top:20px;
+}
+
+footer{
+text-align:center;
+padding:35px;
+background:#0f172a;
+color:white;
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Semana 6</h1>
+
+<h2>Patrones de Diseño I</h2>
+
+<h3>Creacionales y Estructurales: El Catálogo de Soluciones Reutilizables</h3>
+
+<p>Arquitectura de Software | IST Yavirac</p>
+
+</header>
+
+<nav>
+
+<ul>
+
+<li><a href="#patrones">Patrones</a></li>
+
+<li><a href="#categorias">Categorías</a></li>
+
+<li><a href="#creacionales">Creacionales</a></li>
+
+<li><a href="#singleton">Singleton</a></li>
+
+<li><a href="#estructurales">Estructurales</a></li>
+
+<li><a href="#adapter">Adapter</a></li>
+
+<li><a href="#comparativa">Comparativa</a></li>
+
+<li><a href="#laboratorio">Laboratorio</a></li>
+
+</ul>
+
+</nav>
+
+<div class="container">
+
+<section id="patrones">
+
+<h2>¿Qué son los Patrones de Diseño?</h2>
+
+<p>
+Introducidos por la Gang of Four (GoF), son soluciones estándar a problemas comunes
+en el diseño de software orientado a objetos.
+</p>
+
+<br>
+
+<h3>Lenguaje Común</h3>
+
+<p>
+Permiten a los desarrolladores comunicarse con términos técnicos claros.
+</p>
+
+<p><strong>Ejemplo:</strong> "Usa un Adapter".</p>
+
+<br>
+
+<h3>Reutilización</h3>
+
+<p>
+Evitan reinventar la rueda ante problemas de diseño recurrentes.
+</p>
+
+</section>
+
+<section id="categorias">
+
+<h2>Categorías de la GoF</h2>
+
+<div class="card-grid">
+
+<div class="card">
+
+<h4>1. Creacionales</h4>
+
+<p>
+Mecanismos de creación de objetos.
+</p>
+
+</div>
+
+<div class="card">
+
+<h4>2. Estructurales</h4>
+
+<p>
+Composición de clases y objetos.
+</p>
+
+</div>
+
+<div class="card">
+
+<h4>3. Comportamiento</h4>
+
+<p>
+Interacción y responsabilidades entre objetos.
+</p>
+
+<p><strong>(Semana 7)</strong></p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="creacionales">
+
+<h2>Patrones Creacionales</h2>
+
+<p>
+Abstraen el proceso de instanciación de objetos.
+</p>
+
+<div class="card-grid">
+
+<div class="card">
+<h4>Singleton</h4>
+<p>
+Garantiza que una clase tenga una única instancia en todo el sistema y proporciona un punto de acceso global.
+</p>
+</div>
+
+<div class="card">
+<h4>Factory Method</h4>
+<p>
+Define una interfaz para crear un objeto, pero deja que las subclases decidan qué clase exacta instanciar.
+</p>
+</div>
+
+<div class="card">
+<h4>Abstract Factory</h4>
+<p>
+Permite producir familias de objetos relacionados o dependientes sin especificar sus clases concretas.
+</p>
+</div>
+
+<div class="card">
+<h4>Builder</h4>
+<p>
+Separa la construcción de un objeto complejo de su representación, permitiendo crear variaciones paso a paso.
+</p>
+</div>
+
+<div class="card">
+<h4>Prototype</h4>
+<p>
+Permite copiar o clonar objetos existentes sin que el código dependa de sus clases específicas, clonando directamente el estado en memoria.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="singleton">
+
+<h2>Patrón Creacional en Acción: Singleton</h2>
+
+<p>
+Ideal para gestionar recursos compartidos únicos, como un pool de conexiones a una base de datos o un gestor de configuraciones.
+</p>
+
+<br>
+
+<h3>Problema</h3>
+
+<p>
+Múltiples instancias abiertas saturan los recursos del servidor.
+</p>
+
+<br>
+
+<h3>Solución</h3>
+
+<p>
+Controlar el constructor internamente.
+</p>
+
+<pre>
+class DatabaseConnection:
+
+    _instance = None
+
+    def __new__(cls):
+
+        if cls._instance is None:
+
+            cls._instance = super().__new__(cls)
+
+            # Inicializar conexión aquí
+
+        return cls._instance
+</pre>
+
+</section>
+
+<section id="estructurales">
+
+<h2>Patrones Estructurales</h2>
+
+<p>
+Cómo se entrelazan los objetos para formar estructuras más grandes.
+</p>
+
+<div class="card-grid">
+
+<div class="card">
+<h4>Adapter</h4>
+<p>
+Permite que clases con interfaces incompatibles trabajen juntas, traduciendo las peticiones de una a otra.
+</p>
+</div>
+
+<div class="card">
+<h4>Bridge</h4>
+<p>
+Separa una abstracción de su implementación, permitiendo que ambas varíen y crezcan de forma independiente.
+</p>
+</div>
+
+<div class="card">
+<h4>Composite</h4>
+<p>
+Compone objetos en estructuras de árbol para representar jerarquías parte-todo, tratando a objetos individuales y composiciones por igual.
+</p>
+</div>
+
+<div class="card">
+<h4>Decorator</h4>
+<p>
+Añade responsabilidades o comportamientos a un objeto de forma dinámica sin alterar su estructura interna ni usar herencia.
+</p>
+</div>
+
+<div class="card">
+<h4>Facade</h4>
+<p>
+Proporciona una interfaz simplificada y unificada para un subsistema complejo de clases, ocultando la complejidad técnica.
+</p>
+</div>
+
+<div class="card">
+<h4>Flyweight</h4>
+<p>
+Optimiza el uso de memoria compartiendo eficientemente estados comunes entre grandes cantidades de objetos similares.
+</p>
+</div>
+
+<div class="card">
+<h4>Proxy</h4>
+<p>
+Proporciona un sustituto o intermediario para controlar el acceso a otro objeto (ej. control de permisos, caché o carga perezosa).
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="adapter">
+
+<h2>Patrón Estructural en Acción: Adapter</h2>
+
+<p>
+Esencial cuando integramos servicios de terceros de proveedores externos (Gateways de pago, APIs de mapas) que cambian con frecuencia sus firmas.
+</p>
+
+<h3>Problema</h3>
+
+<p>
+El API externo usa un método <strong>pay_usd()</strong>, pero nuestra arquitectura espera <strong>procesar_cobro()</strong>.
+</p>
+
+<h3>Solución</h3>
+
+<p>
+El Adapter envuelve el API viejo y expone el formato nuevo.
+</p>
+
+</section>
+
+<section id="comparativa">
+
+<h2>Comparativa de Intención Técnica</h2>
+
+<table>
+
+<tr>
+
+<th>Patrón</th>
+
+<th>Tipo</th>
+
+<th>Propósito Arquitectónico Primario</th>
+
+</tr>
+
+<tr>
+
+<td>Abstract Factory</td>
+
+<td>Creacional</td>
+
+<td>Garantizar consistencia entre familias de objetos creados en caliente.</td>
+
+</tr>
+
+<tr>
+
+<td>Builder</td>
+
+<td>Creacional</td>
+
+<td>Evitar constructores gigantes con decenas de parámetros opcionales.</td>
+
+</tr>
+
+<tr>
+
+<td>Facade</td>
+
+<td>Estructural</td>
+
+<td>Reducir el acoplamiento directo de la UI con capas de negocio complejas.</td>
+
+</tr>
+
+<tr>
+
+<td>Decorator</td>
+
+<td>Estructural</td>
+
+<td>Favorecer Composición sobre Herencia para añadir lógica funcional.</td>
+
+</tr>
+
+</table>
+
+</section>
+
+<section id="laboratorio">
+
+<h2>Laboratorio Práctico de la Semana</h2>
+
+<h3>El Reto: Refactorizar un Catálogo Académico</h3>
+
+<p>
+Dada una clase vieja que exporta listas de estudiantes en formato XML estructurado, los alumnos deberán implementar un Adapter para entregar la misma data en formato JSON plano.
+</p>
+
+<br>
+
+<h3>Objetivo</h3>
+
+<p>
+No alterar la clase original que genera el XML.
+</p>
+
+<br>
+
+<h3>Criterios de Evaluación</h3>
+
+<ul>
+
+<li>Correcta separación de responsabilidades.</li>
+
+<li>Uso de tipos nativos de Python para la conversión.</li>
+
+<li>Pruebas que demuestren que el cliente interactúa únicamente con la interfaz del Adapter.</li>
+
+</ul>
+
+<blockquote>
+
+"Los patrones no son fragmentos de código para copiar; son plantillas conceptuales para resolver problemas de diseño."
+
+</blockquote>
+
+</section>
+
+</div>
+
+<footer>
+
+<h3>Siguiente Sesión</h3>
+
+<p>Patrones de Comportamiento</p>
+
+<p>Arquitectura de Software | IST Yavirac</p>
+
+</footer>
+
+</body>
+
+</html>
